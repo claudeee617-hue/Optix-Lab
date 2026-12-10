@@ -4,7 +4,7 @@
 
 The public application is live at https://claudeee617-hue.github.io/Optix-Lab/. The complete source was merged to `main` via PR #1; main-branch CI and the GitHub Pages deployment both passed. The candidate preserves the 15 baseline navigation sections, 10 guided experiments and 6 photography challenges. It adds two engineering sections: **First-Order Lens Designer** and **Surface Optics**. A logged-out desktop smoke test confirmed the base path, app shell, active 3D camera and 17 visible navigation items. Full per-section interaction, engineering-lab input, mobile, accessibility and offline/PWA validation remain open.
 
-## Included in the current local candidate
+## Included in the current public candidate
 
 - Existing camera explorer, anatomy, photography and learning features preserved.
 - Pure optics regression suite, static Node build, dev/preview servers and CI workflow.
