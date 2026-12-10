@@ -5,29 +5,29 @@
 ## Current snapshot (11 December 2026)
 
 - Source baseline: all 43 files from the supplied ZIP are preserved; the local candidate now includes the optics, AI/BYOK, export, extension, offline and documentation work listed below.
-- Remote `main`: `d7b99e41bd026c325aff87f7b4f53ad1fccf8cf5` (README-only baseline). Feature branch `feat/optix-foundation-upgrade` contains the complete application source at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`, alongside the approved MIT license and vendored Three.js 0.160.0 runtime/addons. [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`.
+- Remote `main`: `24ac4ab29082807f1071201e75bfeed0dbf5e0a8` (complete application merged through PR #1). The feature branch retains the source handoff commit `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`, approved MIT license and vendored Three.js runtime/addons. [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is closed/merged.
 - Current local/remote verification: **82 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.** GitHub Actions `OPTIX LAB CI` passed for both push and pull-request events on the latest feature-branch HEAD.
-- Automated browser/E2E/visual QA: BLOCKED in this runtime; Chromium navigation to local, file and external URLs is rejected with `ERR_BLOCKED_BY_ADMINISTRATOR`. No real app screenshot or browser pass is claimed.
+- Browser QA: PARTIAL PASS. Logged-out desktop smoke confirmed deployed base path, initial app shell, active Three.js camera canvas, five nav groups/17 visible items and AI Tutor panel open. Per-item interaction, engineering-lab numeric inputs, narrow viewports, accessibility and offline/PWA tests remain unverified.
 - Live provider/API checks: not performed; provider adapter tests use mocks. No real provider credentials or local inference server were available.
-- GitHub Actions: push and pull-request CI both passed on latest HEAD. PR #1 is open and ready for review; GitHub Pages is configured to use GitHub Actions; no live URL exists until the main-branch deployment runs.
+- GitHub Actions: main-branch CI passed and [Pages deployment](https://github.com/claudeee617-hue/Optix-Lab/actions/runs/48622164264) succeeded. Public site: https://claudeee617-hue.github.io/Optix-Lab/.
 - License: owner approved MIT on 10 December 2026; root `LICENSE` is present on the feature branch and in the local source. Third-party asset-rights audit remains a pre-release gate.
-- Overall result: substantial local engineering implementation; **project-wide completion and public release are not achieved**. Task tally: **57 VERIFIED, 38 IMPLEMENTED — NOT VERIFIED, 17 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
+- Overall result: substantial local engineering implementation; **project-wide completion and public release are not achieved**. Task tally: **59 VERIFIED, 38 IMPLEMENTED — NOT VERIFIED, 15 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
 
 ## Phase summary
 
 | Phase | Scope | Current state |
 |---|---|---|
-| 0 | Source/repository reconciliation | complete source is pushed to the feature branch; PR #1 is ready for review; CodeRabbit skipped the 124-file PR due its 100-file limit; browser/asset QA remains outstanding |
+| 0 | Source/repository reconciliation | full source is merged to `main` via PR #1; CodeRabbit skipped the 124-file PR due its 100-file limit; partial logged-out browser smoke passed; full interaction/asset QA remains open |
 | 1 | Build/reproducible workflow | dependency-free install, syntax, example, unit and static-build checks pass locally |
 | 2 | Existing app regression foundation | original optics modules covered by tests; rendered controls/3D remain browser-unverified |
 | 3 | Existing UI/accessibility QA | 45-case manual QA matrix and source accessibility review prepared; browser and device checks blocked |
 | 4 | Repository documentation | README, physics, architecture, contribution, security, changelog, issue templates and launch docs exist locally |
-| 5 | CI/static deployment | remote push/PR CI passed; Pages Source is configured to GitHub Actions; main-only production deployment remains outstanding |
+| 5 | CI/static deployment | main CI and main-only GitHub Pages deployment passed; public site is live; link and initial desktop smoke verified |
 | 6 | BYOK AI | Groq/OpenRouter direct adapters, local proxy, local inference routes, shared provider interface, SSE and Tutor UI implemented; live provider/browser integration unverified |
 | 7 | Developer exports | JSON/import/share/report/CSV and First-Order JSON/CSV/SVG implemented; browser download UX unverified |
 | 8 | Advanced optics | First-Order Lens Designer and sequential spherical/plane Surface Optics calculations implemented and unit-tested; lab UI browser QA pending |
 | 9 | Developer ecosystem/offline | API docs/examples, local extension contract and PWA shell implemented; package, embed, install and offline-browser validation not complete |
-| 10 | Release candidate/launch | scope, changelog and LinkedIn copy drafted; release gates prevent go/no-go, deployment, media or publication |
+| 10 | Release candidate/launch | initial public website deployment is live; full browser/device/provider/asset QA and launch media remain open |
 
 ## Task tracker
 
@@ -89,7 +89,7 @@
 | 054 | Add project topic and metadata suggestions | IMPLEMENTED — NOT VERIFIED | `docs/community-labels.md` proposes relevant GitHub topics; no topic-mutation action is available and remote metadata remains unchanged. |
 | 055 | Add GitHub Actions quality workflow | VERIFIED | `.github/workflows/ci.yml` runs `npm ci` and `npm run check`; both push and PR events passed on the latest feature-branch HEAD. |
 | 056 | Configure GitHub Pages deployment | VERIFIED | Repository Settings → Pages now displays Source = GitHub Actions; save confirmation was observed on 11 December 2026. The workflow still deploys only from `main`. |
-| 057 | Validate the production URL | BLOCKED | Pages source is configured, but no main-branch deployment has run; the public URL and deployed assets are not yet available for verification. |
+| 057 | Validate the production URL | VERIFIED | Main-branch Pages deployment succeeded and the logged-out browser loaded the public `/Optix-Lab/` URL with the active Three.js camera viewport. |
 | 058 | Add deployment rollback instructions | VERIFIED | `docs/deployment.md` now documents deployment preconditions, official Pages actions, main-only deployment guard and rollback process. |
 | 059 | Compare optional static hosting alternatives | DEFERRED | GitHub Pages is the selected primary static host in the brief; Netlify/Vercel are fallback options only if Pages is unsuitable. |
 | 060 | Define the BYOK product behaviour | VERIFIED | BYOK behaviour is documented and implemented as optional direct browser BYOK or user-run local proxy; core simulator does not depend on AI. |
@@ -152,8 +152,8 @@
 | 117 | Run cross-browser regression | BLOCKED | No usable Chromium, Firefox or WebKit browser automation stack was available; cross-browser matrix is untested. |
 | 118 | Run load/performance checks | BLOCKED | No real device/GPU FPS, startup latency, frame stability or memory-cycle benchmarks were available. |
 | 119 | Freeze feature scope for release candidate | IMPLEMENTED — NOT VERIFIED | `docs/RELEASE_SCOPE.md` freezes the candidate scope and identifies beta/deferred claims; open P0/P1 browser/release gates prevent a final RC freeze. |
-| 120 | Run complete end-to-end smoke test | BLOCKED | End-to-end test from a fresh browser session requires browser runtime and a deployed/public candidate; neither is currently available. |
-| 121 | Verify live demo and repository links | BLOCKED | Full source is on the feature branch; PR #1 is ready for review and push/PR CI passed. `main` remains the starter README pending merge, and no Pages deployment/live demo URL exists yet. |
+| 120 | Run complete end-to-end smoke test | BLOCKED | Public app is deployed and an initial logged-out overview smoke passed, but every nav item, both engineering-lab inputs, mobile widths, exports, keyboard and offline/PWA flows were not fully exercised. |
+| 121 | Verify live demo and repository links | VERIFIED | PR #1 merged to `main`; public Pages URL https://claudeee617-hue.github.io/Optix-Lab/ loads in a logged-out browser and renders the overview/3D camera. Remaining page interactions are covered by tasks 034–044 and 120. |
 | 122 | Prepare release tag and notes | IMPLEMENTED — NOT VERIFIED | Unreleased changelog, setup docs and known limitations are prepared; no version tag or GitHub release was created. |
 | 123 | Prepare launch media | BLOCKED | Real 30–60 second screen capture and product screenshots require working browser/WebGL rendering; no mock media used. |
 | 124 | Prepare LinkedIn post and Typefully draft | IMPLEMENTED — NOT VERIFIED | Accurate draft exists in `docs/launch/linkedin-draft.md` with launch claims constrained; no Typefully draft was created and no scheduling/publishing occurred. |
@@ -172,7 +172,7 @@ npm run check                                              PASS — syntax, comm
   built artifact                                           PASS — required files, manifest/icon and same-origin asset/module paths resolve
 ```
 
-Run the same commands in GitHub Actions from a fresh remote checkout after the feature branch is populated. Local passing checks do not prove remote CI, browser rendering or public deployment.
+The same checks passed in GitHub Actions on the feature branch and on merged `main`; main-branch Pages build/deployment also succeeded. Partial browser smoke passed as recorded above; full browser/E2E tests remain open.
 
 ## Release decisions and external blockers
 
