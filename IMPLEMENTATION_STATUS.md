@@ -39,7 +39,7 @@
 | 004 | Compare ZIP source with repository source | VERIFIED | Reconciliation report records all 43 ZIP files absent from remote main, the starter README remote-only, and no path conflicts. |
 | 005 | Protect current repository work | VERIFIED | `feat/optix-foundation-upgrade` was created from the audited main SHA; `main` was not force-updated or overwritten. |
 | 006 | Reconcile the application source | VERIFIED | Complete application source was pushed from the checksum-verifying Windows handoff to `feat/optix-foundation-upgrade` at `e7c3ff2`; draft PR #1 is open and both push/PR CI passed. |
-| 007 | Audit third-party assets and licenses | IMPLEMENTED — NOT VERIFIED | Three.js 0.160.0 upstream MIT license and glass-data provenance are documented; project MIT decision is approved. Remaining image/icon/font/data asset rights still need a final source-by-source review. |
+| 007 | Audit third-party assets and licenses | VERIFIED | Reviewed the source asset inventory: Three.js 0.160.0 is MIT; RoomEnvironment's documented Google model-viewer source has its Apache-2.0 license and attribution recorded; SCHOTT N-BK7/N-SF5 coefficient sources are linked. The project SVG mark is authored in-repo; no bundled third-party photos, fonts or icon pack were found. Re-audit any future added assets. |
 | 008 | Establish baseline behaviour | BLOCKED | No reliable interactive browser baseline: Chromium headless GPU/EGL initialisation failed; source-level checks are not baseline visual evidence. |
 | 009 | Create the implementation status file | VERIFIED | This file contains all 126 task IDs, statuses, exact evidence and blockers. |
 | 010 | Define the first release boundary | VERIFIED | `docs/RELEASE_SCOPE.md` separates current local candidate, launch-critical gates, beta-only claims and deferred work. |
@@ -176,11 +176,11 @@ The same checks passed in GitHub Actions on the feature branch and on merged `ma
 
 ## Release decisions and external blockers
 
-1. Source transfer, merge, main CI and Pages deployment: COMPLETE. PR #1 merged; production URL is live and the initial desktop smoke passed. CodeRabbit skipped the 124-file PR because it exceeds the 100-file limit; comprehensive browser/device QA and asset-rights review remain.
+1. Source transfer, merge, main CI and Pages deployment: COMPLETE. PR #1 merged; production URL is live and the initial desktop smoke passed. CodeRabbit skipped the 124-file PR because it exceeds the 100-file limit; comprehensive browser/device QA remains; the bundled asset/license inventory is reviewed and documented.
 2. Browser QA: partial pass only. Do not mark the 45 manual QA rows as passed; per-item navigation, both engineering labs, mobile breakpoints, keyboard/screen-reader and offline/PWA checks remain unverified.
 3. Three.js: 0.160.0 runtime and the two required addons are vendored on the remote feature branch with the upstream license; the completed source import and remote CI passed. Browser loading under the deployed `/Optix-Lab/` path remains to be tested.
 4. GitHub Pages: repository Pages Source = GitHub Actions is saved. The workflow deploy is restricted to `main` and uses no embedded PAT.
-5. License: MIT was approved and added to the feature branch. Confirm remaining image/icon/font/data asset rights before final open-source release.
+5. License: MIT was approved and added to the feature branch. Asset inventory and required third-party license/source notices are recorded in `docs/THIRD_PARTY_NOTICES.md`; repeat the review for future additions.
 6. BYOK: live provider/local-model connectivity is unverified and intentionally out of release scope; mock adapter tests remain the available automated evidence.
 7. Launch package: branded promotional images and a short MP4 are prepared; actual in-app screen capture, release tag and formal go/no-go remain open. The Typefully LinkedIn draft and its links are saved but not scheduled or published.
 8. Post-launch monitoring is deferred until a public launch; no prompt/key telemetry has been added.
