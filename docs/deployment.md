@@ -2,7 +2,7 @@
 
 ## Current state (11 December 2026)
 
-- The full application source is pushed to `feat/optix-foundation-upgrade` at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`. GitHub CI passed on push and pull-request events; draft PR #1 is open for review.
+- The full application source is pushed to `feat/optix-foundation-upgrade` at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`. GitHub CI passed on push and pull-request events; PR #1 is open and ready for review.
 - GitHub Pages is configured with **Source = GitHub Actions** (verified 11 December 2026). No production deployment, Pages URL, release tag or public announcement exists yet.
 - The Pages workflow builds and validates the static site, then deploys only when the ref is `main`.
 
