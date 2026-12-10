@@ -94,3 +94,40 @@ Both workflow files were parsed locally and statically inspected for action refe
 - **Potential label typo:** the browser automation reported a possible “Abberation Lab” spelling. Source inspection of src/content/sections.js confirms the navigation label is “Aberration Lab”; no code typo was confirmed.
 
 **Result:** partial logged-out smoke only. The site shell and 3D render are verified; per-view interactions, engineering inputs, mobile/responsive, accessibility and offline/E2E remain unverified. This run does not change the release decision to partial QA.
+
+## Focused engineering-lab interaction retest — 10 December 2026
+
+**Session:** logged out; no credentials, external AI providers, publication or persistent state changes. All altered inputs were restored before leaving Overview.
+
+### First-Order Lens Designer
+
+Only L1 focal length was changed from 90 mm to 95 mm, with a normal blur/Tab commit and no other input changes. The displayed metrics recalculated as follows:
+
+| Metric | 90 mm | 95 mm | Restored 90 mm |
+|---|---:|---:|---:|
+| Effective focal length | 93.18 mm | 96.31 mm | 93.18 mm |
+| Back focal distance | 48.99 mm | 54.24 mm | 48.99 mm |
+| Front focal distance | 55.69 mm | 57.57 mm | 55.69 mm |
+| Image distance | 71.01 mm | 77.88 mm | 71.01 mm |
+| Magnification | −0.2363× | −0.2454× | −0.2363× |
+
+The L1 field read 95 after blur and 90 after restoration; all readouts returned to their original values. This verifies one focal-length edit/recalculation/restore path, not the full preset, add/remove/reorder, A/B or export workflows.
+
+### Surface Optics
+
+Only centre thickness changed from 10 mm to 15 mm (N-BK7, 587.6 nm), then was restored to 10 mm:
+
+| Readout | 10 mm | 15 mm | Restored 10 mm |
+|---|---:|---:|---:|
+| Sensor plane | 72.00 mm | 77.00 mm | 72.00 mm |
+| Geometric RMS spot | 0.9885 mm | 0.9431 mm | 0.9885 mm |
+| Transmitted rays | 25/37 | 25/37 | 25/37 |
+| Clipped rays | 12 | 12 | 12 |
+
+The refractive index stayed at 1.516798 because material/wavelength did not change. Chromatic-focus readouts also recalculated at 15 mm; the original best-focus/RMS values returned after restoring 10 mm. This verifies one surface-thickness edit/recalculation/restore path, not the full field/export workflow.
+
+### Responsive inspection — limitation
+
+The automation could not actively resize to 768px or 390px and could not read `window.innerWidth` or `document.documentElement.scrollWidth`. It identified `hide-sm`, `bb-hide-sm` and `insp-scroll` classes in the DOM, suggesting intended responsive hiding/scrolling behaviour. This is only source/DOM evidence; no actual viewport size or horizontal-overflow pass is claimed.
+
+**Result:** one meaningful numeric edit/restore path is verified in each engineering workbench. Complete mobile breakpoints, all navigation views, remaining controls, accessibility, keyboard, exports, offline/PWA and full E2E checks remain open.
