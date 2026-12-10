@@ -19,8 +19,8 @@ The public application is live at https://claudeee617-hue.github.io/Optix-Lab/. 
 
 1. Source push, merge and remote CI are complete. CodeRabbit declined due its 100-file limit; initial desktop smoke passed, but full browser QA and asset review remain before declaring the product fully validated.
 2. Complete a real browser visual/interaction audit for all sections and six requested widths (360, 390, 768, 1024, 1440, 1920 px), including keyboard, touch, reduced motion, WebGL fallback and offline cache replay.
-3. The complete source push and remote CI have verified that vendored Three.js 0.160.0 and its required addons are preserved and copied into `dist/vendor/three/`. Browser loading under the `/Optix-Lab/` project subpath still needs a real browser check.
-4. Owner approved the MIT License for project-owned code on 10 December 2026; retain separate upstream notices for Three.js and confirm any remaining third-party asset rights before public release.
+3. The complete source push and remote CI have verified that vendored Three.js 0.160.0 and its required addons are preserved and copied into `dist/vendor/three/`. The logged-out smoke test confirmed the `/Optix-Lab/` base path and active Three.js rendering. Every remaining asset/route and responsive breakpoint still needs systematic validation.
+4. Owner approved the MIT License for project-owned code on 10 December 2026; retain separate upstream notices for Three.js and finish any remaining third-party asset-rights checks before broad promotion or a formal tagged release.
 5. Pages **Source = GitHub Actions** is configured and the public deployment is live. Verify the production page after any subsequent changes.
 6. Manually validate provider connections/CORS and test with a user-owned restricted key or local model server. Mock tests are not live provider validation.
 7. Capture real screenshots and a 30–60 second screen recording of the candidate, not mockups.
