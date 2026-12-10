@@ -4,7 +4,7 @@ on:
   push:
     branches: [feat/optix-foundation-upgrade]
     paths:
-      - ".bootstrap/optix-source.tar.xz.part-*"
+      - ".bootstrap/optix-source.tar.xz.b64-*"
   workflow_dispatch:
 
 permissions:
@@ -36,10 +36,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          encoded="$RUNNER_TEMP/optix-source.tar.xz.b64"
           archive="$RUNNER_TEMP/optix-source.tar.xz"
           source_dir="$RUNNER_TEMP/optix-source"
           mkdir -p "$source_dir"
-          cat .bootstrap/optix-source.tar.xz.part-* > "$archive"
+          cat .bootstrap/optix-source.tar.xz.b64-* > "$encoded"
+          base64 --decode "$encoded" > "$archive"
           xz -t "$archive"
           if tar -tJf "$archive" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
             echo "Archive contains an unsafe path." >&2
