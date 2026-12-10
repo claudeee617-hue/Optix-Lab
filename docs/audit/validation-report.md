@@ -40,11 +40,17 @@ The existing local smoke-test record covers eight requests across development an
 | Static preview (`127.0.0.1:4173`) | `/sw.js` | 200 |
 | Static preview (`127.0.0.1:4173`) | `/public/icons/optix-mark.svg` | 200 |
 
+## Live deployment browser smoke test — 11 December 2026
+
+The public site is live at https://claudeee617-hue.github.io/Optix-Lab/ after successful main-branch Pages workflow [48622164264](https://github.com/claudeee617-hue/Optix-Lab/actions/runs/48622164264). A logged-out desktop browser session confirmed the document title `Overview — OPTIX LAB`, `/Optix-Lab/` base path, ready/running status, Three.js viewport canvas rendering a detailed camera model, the full app shell (topbar, sidebar, viewport, inspector, bottom bar), five navigation groups with 17 visible items, and the AI Tutor panel opening without entering credentials.
+
+**Partial pass only:** the browser session reached its step budget before clicking every nav item, testing numeric changes in Lens Designer and Surface Optics, changing viewport widths, checking keyboard/screen-reader behaviour, validating PWA offline replay or capturing a screenshot/video. These checks remain NOT TESTED in `docs/audit/control-qa-matrix.csv`. The tool did not report a visible fatal error or blank screen in the initial overview.
+
 ## Browser visual / accessibility / E2E outcome
 
-**NOT RUN — environment blocked.** Chromium is installed, but the current runtime rejects navigation to `localhost`, `127.0.0.1`, `file://` and external HTTPS with `ERR_BLOCKED_BY_ADMINISTRATOR`. Starting a blank Chromium context or running inline browser JavaScript does not load the application. No genuine app screenshot, responsive audit, interaction pass, E2E pass or demo recording is claimed.
+A partial real-browser smoke check has passed as described above. Full visual, keyboard, touch/mobile, cross-browser, accessibility, E2E, offline-install and performance QA remain incomplete. Do not claim WCAG conformance or that all 45 control cases passed.
 
-The exact manual coverage list is `docs/audit/control-qa-matrix.csv`; all browser observations remain `NOT TESTED` pending a real browser. This includes all 17 navigation sections, control/keyboard coverage, viewport widths 360/390/768/1024/1440/1920, WebGL fallback, PWA install/offline replay, cross-browser behaviour, screen-reader checks and real performance.
+The manual coverage list is `docs/audit/control-qa-matrix.csv`; only the initial desktop overview/app-shell/base-path/3D-render checks are verified. All other browser observations remain NOT TESTED.
 
 ## External / release checks not run
 
