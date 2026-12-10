@@ -8,7 +8,7 @@
 - Remote `main`: `24ac4ab29082807f1071201e75bfeed0dbf5e0a8` (complete application merged through PR #1). The feature branch retains the source handoff commit `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`, approved MIT license and vendored Three.js runtime/addons. [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is closed/merged.
 - Verification: **82 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.** GitHub Actions `OPTIX LAB CI` passed for push, PR and merged `main`; GitHub Pages deployment passed.
 - Browser QA: PARTIAL PASS. Logged-out desktop smoke confirmed deployed base path, initial app shell, active Three.js camera canvas, five nav groups/17 visible items and AI Tutor panel open. Per-item interaction, engineering-lab numeric inputs, narrow viewports, accessibility and offline/PWA tests remain unverified.
-- Live provider/API checks: not performed; provider adapter tests use mocks. No real provider credentials or local inference server were used in the release verification.
+- Live provider/API checks: intentionally excluded from release acceptance by owner decision. Provider adapter tests use mocks; no real credentials or local inference servers were used, and no live-connectivity claim is made.
 - GitHub Actions: main-branch CI passed and [Pages deployment](https://github.com/claudeee617-hue/Optix-Lab/actions/runs/48622164264) succeeded. Public site: https://claudeee617-hue.github.io/Optix-Lab/.
 - License: owner approved MIT on 10 December 2026; root `LICENSE` is present on `main`. Third-party asset-rights audit remains a post-launch follow-up before wider promotion.
 - Overall result: the public site is deployed and the core source/CI milestones are complete; **full product QA and formal release sign-off are still outstanding**. Task tally: **59 VERIFIED, 38 IMPLEMENTED — NOT VERIFIED, 15 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
@@ -27,7 +27,7 @@
 | 7 | Developer exports | JSON/import/share/report/CSV and First-Order JSON/CSV/SVG implemented; browser download UX unverified |
 | 8 | Advanced optics | First-Order Lens Designer and Surface Optics models are implemented and unit-tested; lab input interaction still needs browser QA |
 | 9 | Developer ecosystem/offline | API docs/examples, local extension contract and PWA shell are committed; install and offline-browser validation remain incomplete |
-| 10 | Release candidate/launch | public website deployment is live; full browser/device/provider/asset QA, release tag/media and final sign-off remain open |
+| 10 | Release candidate/launch | public website deployment is live; full browser/device QA, asset review, release tag/media and final sign-off remain open; live-provider testing is out of scope |
 
 ## Task tracker
 
