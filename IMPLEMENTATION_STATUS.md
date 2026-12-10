@@ -2,7 +2,7 @@
 
 > Status vocabulary follows the Master Build Brief: NOT STARTED, IN PROGRESS, BLOCKED, IMPLEMENTED — NOT VERIFIED, VERIFIED, DEFERRED. A task is VERIFIED only when evidence is recorded.
 
-## Current snapshot (10 December 2026)
+## Current snapshot (11 December 2026)
 
 - Source baseline: all 43 files from the supplied ZIP are preserved; the local candidate now includes the optics, AI/BYOK, export, extension, offline and documentation work listed below.
 - Remote `main`: `d7b99e41bd026c325aff87f7b4f53ad1fccf8cf5` (README-only baseline). Feature branch `feat/optix-foundation-upgrade` contains the complete application source at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`, alongside the approved MIT license and vendored Three.js 0.160.0 runtime/addons. Draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`.
@@ -11,7 +11,7 @@
 - Live provider/API checks: not performed; provider adapter tests use mocks. No real provider credentials or local inference server were available.
 - GitHub Actions: push and pull-request CI both passed. Draft PR #1 is open; GitHub Pages is configured to use GitHub Actions; no live URL exists until the main-branch deployment runs.
 - License: owner approved MIT on 10 December 2026; root `LICENSE` is present on the feature branch and in the local source. Third-party asset-rights audit remains a pre-release gate.
-- Overall result: substantial local engineering implementation; **project-wide completion and public release are not achieved**. Task tally: **57 VERIFIED, 39 IMPLEMENTED — NOT VERIFIED, 16 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
+- Overall result: substantial local engineering implementation; **project-wide completion and public release are not achieved**. Task tally: **57 VERIFIED, 38 IMPLEMENTED — NOT VERIFIED, 17 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
 
 ## Phase summary
 
@@ -84,7 +84,7 @@
 | 049 | Add `CONTRIBUTING.md` | VERIFIED | `CONTRIBUTING.md` records workflow, physics, UI, security and test expectations. |
 | 050 | Add `SECURITY.md` | VERIFIED | `SECURITY.md` and `docs/audit/security-review.md` document private reporting, credential handling and residual risk; GitHub private reporting still needs owner enablement. |
 | 051 | Add issue and PR templates | VERIFIED | Bug, feature, physics issue and pull-request templates plus Code of Conduct are present. |
-| 052 | Add changelog and release conventions | VERIFIED | `CHANGELOG.md` now describes the unreleased engineering/optics slice and clearly states no public release occurred. |
+| 052 | Add changelog and release conventions | VERIFIED | `CHANGELOG.md` records the engineering/optics scope, green remote CI and release status; no production Pages deployment has occurred yet. |
 | 053 | Add labels and beginner-friendly contribution paths | IMPLEMENTED — NOT VERIFIED | `docs/community-labels.md` proposes 10 labels and contributor paths; connector exposes no create-label action, so remote labels are not set. |
 | 054 | Add project topic and metadata suggestions | IMPLEMENTED — NOT VERIFIED | `docs/community-labels.md` proposes relevant GitHub topics; no topic-mutation action is available and remote metadata remains unchanged. |
 | 055 | Add GitHub Actions quality workflow | VERIFIED | `.github/workflows/ci.yml` runs `npm ci` and `npm run check`; both push and PR events passed on the latest feature-branch HEAD. |
