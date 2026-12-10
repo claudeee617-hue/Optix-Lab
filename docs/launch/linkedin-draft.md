@@ -1,33 +1,48 @@
-# OPTIX LAB launch announcement — draft only
+# OPTIX LAB launch announcement — Typefully source copy
 
-**Target in the master brief:** 16 December 2026, 10:00 AM IST.  
-**Status:** not scheduled, not published.  
-**Release gate:** update this draft only after the live demo URL, real screenshots, release scope and go/no-go decision are verified. Remove any feature sentence that is not working in the public demo.
+**Typefully draft:** [OPTIX LAB — public preview launch (LinkedIn)](https://typefully.com/?d=12570201&a=382087)  
+**Target:** 16 December 2026, 10:00 AM IST.  
+**Status (11 December 2026):** saved as a draft; not scheduled or published.
 
----
-
-🚀 Introducing OPTIX LAB — an interactive camera-optics laboratory.
-
-OPTIX LAB helps students, educators, photographers and developers explore how camera lenses form images through interactive experiments rather than static diagrams alone.
-
-🔬 Explore a 3D camera and lens assembly.  
-💡 Experiment with focal length, aperture, focus and depth of field.  
-🌈 Visualise paraxial ray paths, sensor sampling, bokeh and educational aberration models.  
-🧪 Build simple thin-lens trains and inspect sequential surface refraction with documented assumptions.
-
-The project is built with JavaScript and Three.js, with a separate deterministic optics layer for its calculations. It is an educational engineering tool, not a professional lens-prescription solver.
-
-The source code, scientific assumptions, tests and contribution guide are available in the repository.
-
-Live demo: **[insert only after verified GitHub Pages deployment]**  
-GitHub: https://github.com/claudeee617-hue/Optix-Lab
-
-Feedback is welcome from developers, photographers, students, educators and optics enthusiasts — especially on the simulations, model assumptions and developer experience.
-
-#Optics #ThreeJS #RayTracing #JavaScript #OpenSource #WebGL #PhysicsEducation
+This file mirrors the LinkedIn text and first comment currently saved in Typefully. Update both places together if the approved copy changes.
 
 ---
 
-**Pre-publication checks:** verify the live URL from a logged-out browser; replace draft placeholders; attach 4–6 real product screenshots and a 30–60 second screen recording; confirm the final wording matches the deployed build. Do not include the BYOK sentence unless direct/proxy provider features are tested and enabled in the public candidate.
+## LinkedIn post
 
-**Approval rule:** no Typefully schedule or LinkedIn publication without the owner's final approval of this exact edited copy and date/time.
+Optics is easier to understand when you can explore it, not just read about it.
+
+I’ve been building OPTIX LAB — a browser-based camera and optics lab with an interactive 3D camera, lens anatomy, ray tracing, aperture, focus, depth of field, bokeh, sensors, stabilization and aberration experiments.
+
+It also includes two engineering workbenches:
+• First-Order Lens Designer for paraxial analysis and ray diagnostics.
+• Surface Optics for refraction, total internal reflection and material/dispersion experiments.
+
+The public preview is live, and the project is open source under the MIT license. This is an early release; I’m continuing the interaction, responsive and accessibility checks.
+
+I’d love feedback from optics students, educators, camera enthusiasts and engineers: what experiment should I build next?
+
+#Optics #Engineering #ThreeJS #OpenSource #WebDevelopment #BuildInPublic
+
+## First comment
+
+Explore OPTIX LAB: https://claudeee617-hue.github.io/Optix-Lab/
+GitHub source: https://github.com/claudeee617-hue/Optix-Lab
+Project notes: https://app.notion.com/p/4322548a036981d09e12ec3317362e89
+
+## Media handoff
+
+The current upload kit contains:
+- `OPTIX_LAB_Promo_01.png` — 1920×1080 branded promotional artwork.
+- `OPTIX_LAB_Promo_02.png` — 1920×1080 branded promotional artwork.
+- `OPTIX_LAB_Launch_Video.mp4` — 15.2-second, silent, 1920×1080 H.264 branded teaser.
+
+These are promotional creative assets, not genuine in-app screenshots or a screen recording. The launch media checklist still requires 4–6 real screenshots and a 30–60 second recording of the deployed application. Do not label the current assets as product screenshots or a live demo recording.
+
+## Pre-publication checks
+
+- Verify the live demo from a logged-out browser.
+- Verify that the Notion project-notes link is publicly accessible while logged out, or remove it from the first comment.
+- Add real application screenshots and a 30–60 second screen recording when captured.
+- Confirm all wording matches the current deployed build.
+- Keep the post as a draft until the owner approves the exact copy, media and schedule.
