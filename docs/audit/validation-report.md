@@ -1,8 +1,8 @@
 # OPTIX LAB local validation report
 
 **Run date:** 10 December 2026  
-**Runtime:** Node.js 22.16.0, npm 10.9.2  
-**Scope:** dependency-free source validation, mocked unit tests, runnable examples, static build and previously recorded HTTP smoke tests. This is not browser visual QA, remote CI or a public deployment check.
+**Local runtime:** Windows handoff used Node.js 24 or newer (exact patch version not captured).  
+**Scope:** local source validation, mocked unit tests, runnable examples, static build, artifact checks and the remote GitHub Actions CI results recorded below. This is not browser visual QA or a public deployment check.
 
 ## Clean install and automated results
 
@@ -10,14 +10,14 @@ The full source archive was extracted into a clean temporary working directory. 
 
 | Check | Result | Evidence |
 |---|---|---|
-| JavaScript syntax | PASS | `npm run lint`: 79 JavaScript modules parsed. |
+| JavaScript syntax | PASS | local handoff `npm run lint`: 82 JavaScript modules parsed. |
 | Common provider-key pattern scan | PASS | `npm run security:secrets`: no common provider-key patterns found in scanned project files. This is a lightweight pattern scan, not a comprehensive secret scanner. |
 | Unit tests | PASS | `npm test`: 78 tests, 0 failures, 0 skipped, across 16 test files. |
 | Runnable examples | PASS | `npm run examples:check`: thin-lens, First-Order Lens Design and Surface Refraction examples all ran successfully. |
 | Static build | PASS | `npm run build`: generated `dist/`; no build-time npm dependencies. |
 | Build artifact checks | PASS | `npm run check:build`: required app shell, manifest/icon, first-party local assets and ES-module imports resolve within `dist/`. |
 
-The app import map points to same-origin `vendor/three/` paths. The release branch already contains Three.js 0.160.0 runtime, OrbitControls and RoomEnvironment; the source archive excludes these vendor files and the companion transfer script verifies and preserves them. Therefore, the source-only build in this report does not prove the final combined `dist/vendor/three/` copy or remote clean-checkout integration; the remote push/CI must verify that.
+The app import map points to same-origin `vendor/three/` paths. The release branch contains Three.js 0.160.0 runtime, OrbitControls and RoomEnvironment; the source archive excludes these vendor files and the Windows transfer script verified and preserved them. The completed remote CI run passed on a clean GitHub checkout, including static build and artifact checks.
 
 ## Example numeric output
 
@@ -48,8 +48,8 @@ The exact manual coverage list is `docs/audit/control-qa-matrix.csv`; all browse
 
 ## External / release checks not run
 
-- GitHub Actions: full source has not been pushed; verified API listing reports zero workflow runs.
-- Pull request: none is open. `main` remains the README-only baseline; the feature branch contains the MIT license and vendored Three.js assets but not the app source. The incomplete bootstrap fragments/import workflow were removed.
+- GitHub Actions: `OPTIX LAB CI` passed on the completed source-push event and on the pull-request event for head commit `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`. The remote job completed successfully, including checkout, Node setup, clean install, full validation/build and static artifact upload.
+- Pull request: draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open from `feat/optix-foundation-upgrade` to `main`. `main` remains the README-only baseline pending review and merge.
 - GitHub Pages: the repository setting is not enabled; no production URL exists. The owner/admin must select GitHub Actions in Settings after source push and before merge/deploy.
 - Real Groq/OpenRouter: no user-owned key was supplied; adapters were tested with mocked `fetch` responses only.
 - Ollama/LM Studio: no local inference service was running; local proxy/adapters were tested against mocks.
@@ -71,4 +71,4 @@ npm run preview
 
 The CI and Pages workflow files have been updated to Node.js 24-compatible action releases: `actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-artifact@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. GitHub retired the Node.js 20 runtime on hosted runners on 23 September 2026, so retaining older Node 20 action releases would introduce compatibility failures or forced-runtime warnings. The Pages artifact step explicitly includes hidden files to preserve `dist/.nojekyll`; GitHub's Pages artifact action v5 wraps the Node 24 `upload-artifact` v7 release. `configure-pages` keeps its default `enablement: false`; repository Pages activation remains a one-time owner/admin setting.
 
-Both workflow files were parsed locally and statically inspected for action references, Node version, job-level permissions, deployment branch guard and hidden-file inclusion. This is configuration validation only. GitHub Actions has not run because the complete source has not yet been pushed.
+Both workflow files were parsed locally and statically inspected for action references, Node version, job-level permissions, deployment branch guard and hidden-file inclusion. GitHub Actions now confirms the CI workflow runs successfully for both branch-push and pull-request events. The GitHub Pages deployment workflow has not yet run because the Pages setting must be enabled by an owner/admin and deployment is main-only.
