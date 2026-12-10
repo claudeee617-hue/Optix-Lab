@@ -1,8 +1,8 @@
 # OPTIX LAB release scope
 
-## Current local candidate
+## Current public candidate
 
-The candidate preserves the 15 baseline navigation sections, 10 guided experiments and 6 photography challenges. It adds two engineering sections: **First-Order Lens Designer** and **Surface Optics**. The complete application source, approved MIT license and vendored Three.js runtime/addons are on `feat/optix-foundation-upgrade` at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`; remote CI passed on push and pull-request events and draft PR #1 is open. GitHub Pages is configured to use Actions, but no deployment has run and no live demo URL exists.
+The public application is live at https://claudeee617-hue.github.io/Optix-Lab/. The complete source was merged to `main` via PR #1; main-branch CI and the GitHub Pages deployment both passed. The candidate preserves the 15 baseline navigation sections, 10 guided experiments and 6 photography challenges. It adds two engineering sections: **First-Order Lens Designer** and **Surface Optics**. A logged-out desktop smoke test confirmed the base path, app shell, active 3D camera and 17 visible navigation items. Full per-section interaction, engineering-lab input, mobile, accessibility and offline/PWA validation remain open.
 
 ## Included in the current local candidate
 
@@ -17,11 +17,11 @@ The candidate preserves the 15 baseline navigation sections, 10 guided experimen
 
 ## Launch-critical gates still open
 
-1. Source push and remote CI are complete; PR #1 is ready for review. CodeRabbit declined due its 100-file limit; manual source review, browser QA and asset review remain before merging.
+1. Source push, merge and remote CI are complete. CodeRabbit declined due its 100-file limit; initial desktop smoke passed, but full browser QA and asset review remain before declaring the product fully validated.
 2. Complete a real browser visual/interaction audit for all sections and six requested widths (360, 390, 768, 1024, 1440, 1920 px), including keyboard, touch, reduced motion, WebGL fallback and offline cache replay.
 3. The complete source push and remote CI have verified that vendored Three.js 0.160.0 and its required addons are preserved and copied into `dist/vendor/three/`. Browser loading under the `/Optix-Lab/` project subpath still needs a real browser check.
 4. Owner approved the MIT License for project-owned code on 10 December 2026; retain separate upstream notices for Three.js and confirm any remaining third-party asset rights before public release.
-5. Pages **Source = GitHub Actions** is configured. Deploy only after PR review, browser QA and permissions are satisfactory.
+5. Pages **Source = GitHub Actions** is configured and the public deployment is live. Verify the production page after any subsequent changes.
 6. Manually validate provider connections/CORS and test with a user-owned restricted key or local model server. Mock tests are not live provider validation.
 7. Capture real screenshots and a 30–60 second screen recording of the candidate, not mockups.
 8. Complete release link, security, scientific-integrity and final go/no-go checks.
