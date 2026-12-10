@@ -155,9 +155,9 @@
 | 120 | Run complete end-to-end smoke test | BLOCKED | Public app is deployed and an initial logged-out overview smoke passed, but every nav item, both engineering-lab inputs, mobile widths, exports, keyboard and offline/PWA flows were not fully exercised. |
 | 121 | Verify live demo and repository links | VERIFIED | PR #1 merged to `main`; public Pages URL https://claudeee617-hue.github.io/Optix-Lab/ loads in a logged-out browser and renders the overview/3D camera. Remaining page interactions are covered by tasks 034–044 and 120. |
 | 122 | Prepare release tag and notes | IMPLEMENTED — NOT VERIFIED | Changelog and v0.1.0 release notes are prepared; no Git tag or GitHub Release has been created. |
-| 123 | Prepare launch media | BLOCKED | Real 30–60 second screen capture and product screenshots require working browser/WebGL rendering; no mock media used. |
-| 124 | Prepare LinkedIn post and Typefully draft | IMPLEMENTED — NOT VERIFIED | Accurate draft exists in `docs/launch/linkedin-draft.md` with launch claims constrained; no Typefully draft was created and no scheduling/publishing occurred. |
-| 125 | Final go/no-go decision | BLOCKED | The website is publicly deployed, but complete browser/device QA, asset provenance, provider/local-model verification and formal release sign-off remain outstanding. |
+| 123 | Prepare launch media | IMPLEMENTED — NOT VERIFIED | Two branded promotional PNGs and a 15.2-second silent MP4 are prepared for manual social upload. These are illustrative promo assets, not captured application screenshots or a screen recording. |
+| 124 | Prepare LinkedIn post and Typefully draft | IMPLEMENTED — NOT VERIFIED | LinkedIn launch draft saved in Typefully as draft `12570201`; first comment contains the live demo, GitHub repository and OPTIX LAB Notion notes links. It remains unscheduled and unpublished for owner upload/review. |
+| 125 | Final go/no-go decision | BLOCKED | The website is publicly deployed, but complete browser/device QA, asset provenance and formal release sign-off remain outstanding. Live provider/local-model testing is excluded from release acceptance by owner decision. |
 | 126 | Monitor post-launch feedback | BLOCKED | Public site is live; no telemetry, support intake or feedback-monitoring workflow is configured yet. |
 
 ## Commands executed and results
@@ -181,6 +181,6 @@ The same checks passed in GitHub Actions on the feature branch and on merged `ma
 3. Three.js: 0.160.0 runtime and the two required addons are vendored on the remote feature branch with the upstream license; the completed source import and remote CI passed. Browser loading under the deployed `/Optix-Lab/` path remains to be tested.
 4. GitHub Pages: repository Pages Source = GitHub Actions is saved. The workflow deploy is restricted to `main` and uses no embedded PAT.
 5. License: MIT was approved and added to the feature branch. Confirm remaining image/icon/font/data asset rights before final open-source release.
-6. BYOK: unit tests use mocked provider responses; a real user-owned key or configured local server and browser CORS/PNA test are needed.
-7. Launch package: actual screenshots/video, release tag, live demo, final go/no-go, LinkedIn publication and Typefully schedule do not exist.
+6. BYOK: live provider/local-model connectivity is unverified and intentionally out of release scope; mock adapter tests remain the available automated evidence.
+7. Launch package: branded promotional images and a short MP4 are prepared; actual in-app screen capture, release tag and formal go/no-go remain open. The Typefully LinkedIn draft and its links are saved but not scheduled or published.
 8. Post-launch monitoring is deferred until a public launch; no prompt/key telemetry has been added.
