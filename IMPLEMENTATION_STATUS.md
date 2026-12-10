@@ -9,20 +9,20 @@
 - Current local/remote verification: **82 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.** GitHub Actions `OPTIX LAB CI` passed for both the branch push and pull-request event on the source commit.
 - Automated browser/E2E/visual QA: BLOCKED in this runtime; Chromium navigation to local, file and external URLs is rejected with `ERR_BLOCKED_BY_ADMINISTRATOR`. No real app screenshot or browser pass is claimed.
 - Live provider/API checks: not performed; provider adapter tests use mocks. No real provider credentials or local inference server were available.
-- GitHub Actions: push and pull-request CI both passed. Draft PR #1 is open; GitHub Pages is not enabled and no live URL exists.
+- GitHub Actions: push and pull-request CI both passed. Draft PR #1 is open; GitHub Pages is configured to use GitHub Actions; no live URL exists until the main-branch deployment runs.
 - License: owner approved MIT on 10 December 2026; root `LICENSE` is present on the feature branch and in the local source. Third-party asset-rights audit remains a pre-release gate.
-- Overall result: substantial local engineering implementation; **project-wide completion and public release are not achieved**. Task tally: **54 VERIFIED, 40 IMPLEMENTED — NOT VERIFIED, 18 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
+- Overall result: substantial local engineering implementation; **project-wide completion and public release are not achieved**. Task tally: **57 VERIFIED, 39 IMPLEMENTED — NOT VERIFIED, 16 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
 
 ## Phase summary
 
 | Phase | Scope | Current state |
 |---|---|---|
-| 0 | Source/repository reconciliation | complete source is pushed to the feature branch; draft PR #1 is open; review/merge remains outstanding |
+| 0 | Source/repository reconciliation | complete source is pushed to the feature branch; draft PR #1 is open; automated review and browser/asset QA remain outstanding |
 | 1 | Build/reproducible workflow | dependency-free install, syntax, example, unit and static-build checks pass locally |
 | 2 | Existing app regression foundation | original optics modules covered by tests; rendered controls/3D remain browser-unverified |
 | 3 | Existing UI/accessibility QA | 45-case manual QA matrix and source accessibility review prepared; browser and device checks blocked |
 | 4 | Repository documentation | README, physics, architecture, contribution, security, changelog, issue templates and launch docs exist locally |
-| 5 | CI/static deployment | remote CI passed on push and pull-request events; Pages workflow is committed and main-only; owner/admin Pages setting and production deployment remain outstanding |
+| 5 | CI/static deployment | remote push/PR CI passed; Pages Source is configured to GitHub Actions; main-only production deployment remains outstanding |
 | 6 | BYOK AI | Groq/OpenRouter direct adapters, local proxy, local inference routes, shared provider interface, SSE and Tutor UI implemented; live provider/browser integration unverified |
 | 7 | Developer exports | JSON/import/share/report/CSV and First-Order JSON/CSV/SVG implemented; browser download UX unverified |
 | 8 | Advanced optics | First-Order Lens Designer and sequential spherical/plane Surface Optics calculations implemented and unit-tested; lab UI browser QA pending |
@@ -38,14 +38,14 @@
 | 003 | Build a source inventory | VERIFIED | Regenerated `docs/audit/source-inventory.csv`: 123 project source/config/doc files with byte size and category. |
 | 004 | Compare ZIP source with repository source | VERIFIED | Reconciliation report records all 43 ZIP files absent from remote main, the starter README remote-only, and no path conflicts. |
 | 005 | Protect current repository work | VERIFIED | `feat/optix-foundation-upgrade` was created from the audited main SHA; `main` was not force-updated or overwritten. |
-| 006 | Reconcile the application source | IMPLEMENTED — NOT VERIFIED | All 43 original files and the upgrade are in the local working tree and source bundle; push/PR cannot be completed with the available GitHub connector because it has no local-directory upload/push operation; see `docs/GITHUB_HANDOFF.md`. |
+| 006 | Reconcile the application source | VERIFIED | Complete application source was pushed from the checksum-verifying Windows handoff to `feat/optix-foundation-upgrade` at `e7c3ff2`; draft PR #1 is open and both push/PR CI passed. |
 | 007 | Audit third-party assets and licenses | IMPLEMENTED — NOT VERIFIED | Three.js 0.160.0 upstream MIT license and glass-data provenance are documented; project MIT decision is approved. Remaining image/icon/font/data asset rights still need a final source-by-source review. |
 | 008 | Establish baseline behaviour | BLOCKED | No reliable interactive browser baseline: Chromium headless GPU/EGL initialisation failed; source-level checks are not baseline visual evidence. |
 | 009 | Create the implementation status file | VERIFIED | This file contains all 126 task IDs, statuses, exact evidence and blockers. |
 | 010 | Define the first release boundary | VERIFIED | `docs/RELEASE_SCOPE.md` separates current local candidate, launch-critical gates, beta-only claims and deferred work. |
 | 011 | Select a minimal build toolchain | VERIFIED | Dependency-free Node 20.11+ workflow is implemented; no framework migration or unverified third-party build dependency was introduced. |
 | 012 | Add package metadata | VERIFIED | `package.json` and lockfile define reproducible scripts with zero third-party npm dependencies. |
-| 013 | Pin and bundle Three.js dependencies | IMPLEMENTED — NOT VERIFIED | Feature branch contains the 0.160.0 `three.module.min.js`, OrbitControls, RoomEnvironment and upstream LICENSE; `index.html` uses same-origin vendor paths. The integrated source-to-dist clean-checkout build and browser load still need remote CI/browser evidence. |
+| 013 | Pin and bundle Three.js dependencies | IMPLEMENTED — NOT VERIFIED | The feature branch contains the 0.160.0 runtime, OrbitControls, RoomEnvironment and upstream LICENSE; source import uses same-origin vendor paths and clean-checkout CI/build passed. Actual browser WebGL loading remains unverified. |
 | 014 | Add build configuration | IMPLEMENTED — NOT VERIFIED | Static copy-build validates local relative imports/assets under `dist`; final GitHub Pages `/Optix-Lab/` browser path remains untested. |
 | 015 | Add standard scripts | VERIFIED | dev/build/preview/lint/test/check/proxy/security/examples scripts exist and `npm run check` passes. |
 | 016 | Add `.gitignore` | VERIFIED | `.gitignore` excludes node_modules, dist, logs, test output and local environment secrets. |
@@ -87,9 +87,9 @@
 | 052 | Add changelog and release conventions | VERIFIED | `CHANGELOG.md` now describes the unreleased engineering/optics slice and clearly states no public release occurred. |
 | 053 | Add labels and beginner-friendly contribution paths | IMPLEMENTED — NOT VERIFIED | `docs/community-labels.md` proposes 10 labels and contributor paths; connector exposes no create-label action, so remote labels are not set. |
 | 054 | Add project topic and metadata suggestions | IMPLEMENTED — NOT VERIFIED | `docs/community-labels.md` proposes relevant GitHub topics; no topic-mutation action is available and remote metadata remains unchanged. |
-| 055 | Add GitHub Actions quality workflow | IMPLEMENTED — NOT VERIFIED | `.github/workflows/ci.yml` runs `npm ci` and `npm run check`; no remote Actions run can be verified until source is pushed. |
-| 056 | Configure GitHub Pages deployment | BLOCKED | Pages setting is disabled. The workflow exists and its deploy job is restricted to `main`, but enabling Pages is an owner/admin settings action. |
-| 057 | Validate the production URL | BLOCKED | No live Pages URL exists; `has_pages=false` was confirmed during repository recheck. |
+| 055 | Add GitHub Actions quality workflow | VERIFIED | `.github/workflows/ci.yml` runs `npm ci` and `npm run check`; both push and PR events passed on the latest feature-branch HEAD. |
+| 056 | Configure GitHub Pages deployment | VERIFIED | Repository Settings → Pages now displays Source = GitHub Actions; save confirmation was observed on 11 December 2026. The workflow still deploys only from `main`. |
+| 057 | Validate the production URL | BLOCKED | Pages source is configured, but no main-branch deployment has run; the public URL and deployed assets are not yet available for verification. |
 | 058 | Add deployment rollback instructions | VERIFIED | `docs/deployment.md` now documents deployment preconditions, official Pages actions, main-only deployment guard and rollback process. |
 | 059 | Compare optional static hosting alternatives | DEFERRED | GitHub Pages is the selected primary static host in the brief; Netlify/Vercel are fallback options only if Pages is unsuitable. |
 | 060 | Define the BYOK product behaviour | VERIFIED | BYOK behaviour is documented and implemented as optional direct browser BYOK or user-run local proxy; core simulator does not depend on AI. |
@@ -153,11 +153,11 @@
 | 118 | Run load/performance checks | BLOCKED | No real device/GPU FPS, startup latency, frame stability or memory-cycle benchmarks were available. |
 | 119 | Freeze feature scope for release candidate | IMPLEMENTED — NOT VERIFIED | `docs/RELEASE_SCOPE.md` freezes the candidate scope and identifies beta/deferred claims; open P0/P1 browser/release gates prevent a final RC freeze. |
 | 120 | Run complete end-to-end smoke test | BLOCKED | End-to-end test from a fresh browser session requires browser runtime and a deployed/public candidate; neither is currently available. |
-| 121 | Verify live demo and repository links | BLOCKED | `main` remains the starter README; feature branch has license/vendor/scaffold only, with no app source, Actions run, PR or Pages deployment. No public demo URL exists. |
+| 121 | Verify live demo and repository links | BLOCKED | Full source is on the feature branch; draft PR #1 is open and push/PR CI passed. `main` remains the starter README pending merge, and no Pages deployment/live demo URL exists yet. |
 | 122 | Prepare release tag and notes | IMPLEMENTED — NOT VERIFIED | Unreleased changelog, setup docs and known limitations are prepared; no version tag or GitHub release was created. |
 | 123 | Prepare launch media | BLOCKED | Real 30–60 second screen capture and product screenshots require working browser/WebGL rendering; no mock media used. |
 | 124 | Prepare LinkedIn post and Typefully draft | IMPLEMENTED — NOT VERIFIED | Accurate draft exists in `docs/launch/linkedin-draft.md` with launch claims constrained; no Typefully draft was created and no scheduling/publishing occurred. |
-| 125 | Final go/no-go decision | BLOCKED | No-go decision cannot pass: source push/PR, browser QA, license, Pages configuration and live demo gates remain open. |
+| 125 | Final go/no-go decision | BLOCKED | No-go decision remains blocked by browser/device QA, asset provenance, real-provider/local-model checks and the unverified production deployment. Source transfer, CI and Pages source configuration are complete. |
 | 126 | Monitor post-launch feedback | BLOCKED | Post-launch feedback monitoring cannot begin before an actual public launch; no telemetry is configured. |
 
 ## Commands executed and results
@@ -176,7 +176,7 @@ Run the same commands in GitHub Actions from a fresh remote checkout after the f
 
 ## Release decisions and external blockers
 
-1. Remote source push and PR: COMPLETE. The Windows handoff pushed the complete source to `feat/optix-foundation-upgrade`; GitHub CI passed on push and PR events. Draft PR #1 is open. Review the full diff and complete the remaining QA gates before marking the PR ready or merging.
+1. Remote source push, CI and Pages source configuration: COMPLETE. The full source is pushed, push/PR CI passes, draft PR #1 is open, and Pages Source = GitHub Actions is saved. Automated review, browser/device QA and asset-rights review remain before marking the PR ready or merging.
 2. Browser QA: no usable browser automation environment; do not mark the 45 manual QA rows as passed.
 3. Three.js: 0.160.0 runtime and the two required addons are vendored on the remote feature branch with the upstream license; the completed source import and remote CI passed. Browser loading under the deployed `/Optix-Lab/` path remains to be tested.
 4. GitHub Pages: repository Pages setting is not enabled and requires an owner/admin to select GitHub Actions in Settings. The workflow deploy is main-only and uses no embedded PAT.
