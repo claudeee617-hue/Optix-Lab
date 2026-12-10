@@ -23,7 +23,7 @@ The public application is live at https://claudeee617-hue.github.io/Optix-Lab/. 
 4. Owner approved the MIT License for project-owned code on 10 December 2026; retain separate upstream notices for Three.js and finish any remaining third-party asset-rights checks before broad promotion or a formal tagged release.
 5. Pages **Source = GitHub Actions** is configured and the public deployment is live. Verify the production page after any subsequent changes.
 6. Complete final release hand-off checks: verify the public demo/repository/notes links, retain accurate limitations and attribution, and record the go/no-go decision. Live provider connection tests are explicitly outside this release checklist.
-7. Capture real screenshots and a 30–60 second screen recording of the candidate, not mockups.
+7. Prepare social launch media. Two branded promotional PNGs and a 15.2-second silent MP4 are prepared for manual upload; they are promotional artwork, not in-app screenshots or a screen recording.
 8. Complete release link, security, scientific-integrity and final go/no-go checks.
 
 ## Optional or beta-only
