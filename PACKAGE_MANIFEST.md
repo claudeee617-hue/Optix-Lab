@@ -23,6 +23,6 @@
 
 ## Current remote status and limits
 
-This is a local source handoff, not a published release. The feature branch contains the MIT license and vendored Three.js 0.160.0 runtime/addons, but the complete app source has not been pushed. The branch's incomplete bootstrap/import workflow was removed. GitHub Actions has no run, no PR exists, Pages is not enabled and no live URL exists.
+The complete source is pushed to `feat/optix-foundation-upgrade` and draft PR #1 is open. Push and PR CI passed on the latest branch HEAD. GitHub Pages is configured to use Actions, but no production deployment, release tag or live URL exists yet. `main` remains unchanged pending review and merge.
 
 Browser QA is blocked in this agent container because navigation is rejected by the runtime policy. Real Groq/OpenRouter requires user-owned credentials; local inference requires a running Ollama/LM Studio service. See `IMPLEMENTATION_STATUS.md`, `docs/RELEASE_SCOPE.md`, `docs/audit/validation-report.md` and `docs/GITHUB_HANDOFF.md`.
