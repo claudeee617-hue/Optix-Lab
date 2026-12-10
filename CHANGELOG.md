@@ -1,8 +1,8 @@
 # Changelog
 
-All notable project changes are recorded here. No public release has been published yet.
+All notable project changes are recorded here. The first public GitHub Pages deployment is live; full device/accessibility/provider QA remains in progress.
 
-## Unreleased — engineering foundation and optics expansion
+## 0.1.0 — initial public deployment (11 December 2026)
 
 ### Added
 - Dependency-free Node.js development, preview and static-build scripts; clean-install, syntax, secret-pattern, unit-test, runnable-example and static-artifact checks.
@@ -22,11 +22,11 @@ All notable project changes are recorded here. No public release has been publis
 - 78 unit tests pass across 16 test files.
 - All three runnable examples pass.
 - Secret-pattern scan and static build artifact checks pass.
-- The clean-checkout remote GitHub Actions CI also passed; automated checks do not constitute browser visual QA, live provider validation or a production deployment.
+- The clean-checkout remote GitHub Actions CI and GitHub Pages deployment passed. A logged-out desktop smoke test confirmed the base path, app shell, Three.js camera canvas, five navigation groups with 17 visible items, and AI Tutor panel. Full interaction, mobile, accessibility and live-provider QA are still open.
 
 ### Known limitations
-- Three.js 0.160.0 runtime, OrbitControls and RoomEnvironment are vendored under `vendor/three/`; the integrated clean-checkout source build passed remote CI, while the real browser load remains pending.
+- Three.js 0.160.0 runtime, OrbitControls and RoomEnvironment are vendored under `vendor/three/`; the integrated clean-checkout build passed and the deployed browser rendered the 3D camera model.
 - Browser cross-device, accessibility, visual, offline-install and E2E checks remain pending.
 - Owner approved MIT for project-owned code on 10 December 2026; `LICENSE` is present. Third-party asset provenance review remains a release gate.
 - Provider tests use mocked requests; direct browser BYOK and local-model connectivity must be tested in a user's browser/environment.
-- The full source is committed on the feature branch and draft PR #1 is open; GitHub Pages is configured but no production deployment, release tag, LinkedIn publication or Typefully schedule has been completed.
+- The full source is merged to `main` by PR #1. GitHub Pages is live at https://claudeee617-hue.github.io/Optix-Lab/. No separate GitHub release tag, LinkedIn publication or Typefully schedule has been created.
