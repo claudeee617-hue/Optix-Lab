@@ -2,7 +2,7 @@
 
 **Typefully draft:** [OPTIX LAB — public preview launch (LinkedIn)](https://typefully.com/?d=12570201&a=382087)  
 **Target:** 16 December 2026, 10:00 AM IST.  
-**Status (11 December 2026):** saved as a draft; not scheduled or published.
+**Status (11 December 2026):** planned in Typefully for the target date; it will not auto-publish until separately confirmed.
 
 This file mirrors the LinkedIn text and first comment currently saved in Typefully. Update both places together if the approved copy changes.
 
@@ -45,4 +45,4 @@ These are promotional creative assets, not genuine in-app screenshots or a scree
 - Verify that the Notion project-notes link is publicly accessible while logged out, or remove it from the first comment.
 - Add real application screenshots and a 30–60 second screen recording when captured.
 - Confirm all wording matches the current deployed build.
-- Keep the post as a draft until the owner approves the exact copy, media and schedule.
+- Keep the post planned, not scheduled for auto-publication, until the owner approves the exact copy, media and schedule.
