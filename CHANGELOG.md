@@ -18,15 +18,15 @@ All notable project changes are recorded here. No public release has been publis
 - GitHub Actions CI and a Pages workflow whose deployment job is restricted to `main`; issue and pull-request templates.
 
 ### Validation snapshot
-- 79 JavaScript modules pass syntax checks.
+- 82 JavaScript modules pass syntax checks.
 - 78 unit tests pass across 16 test files.
 - All three runnable examples pass.
 - Secret-pattern scan and static build artifact checks pass.
-- These local checks do not constitute browser visual QA, live provider validation, GitHub Actions success or a production deployment.
+- The clean-checkout remote GitHub Actions CI also passed; automated checks do not constitute browser visual QA, live provider validation or a production deployment.
 
 ### Known limitations
-- Three.js 0.160.0 runtime, OrbitControls and RoomEnvironment are vendored under `vendor/three/`; remote feature-branch file presence is verified, but an integrated clean-checkout source build and real browser load are still pending.
+- Three.js 0.160.0 runtime, OrbitControls and RoomEnvironment are vendored under `vendor/three/`; the integrated clean-checkout source build passed remote CI, while the real browser load remains pending.
 - Browser cross-device, accessibility, visual, offline-install and E2E checks remain pending.
 - Owner approved MIT for project-owned code on 10 December 2026; `LICENSE` is present. Third-party asset provenance review remains a release gate.
 - Provider tests use mocked requests; direct browser BYOK and local-model connectivity must be tested in a user's browser/environment.
-- No live GitHub repository implementation commit, Pages deployment, release tag, LinkedIn publication or Typefully schedule has been completed.
+- The full source is committed on the feature branch and draft PR #1 is open; GitHub Pages is configured but no production deployment, release tag, LinkedIn publication or Typefully schedule has been completed.
