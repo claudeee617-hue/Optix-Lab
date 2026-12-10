@@ -4,7 +4,7 @@ on:
   push:
     branches: [feat/optix-foundation-upgrade]
     paths:
-      - ".bootstrap/optix-source.tar.xz.b64-*"
+      - ".bootstrap/READY"
   workflow_dispatch:
 
 permissions:
@@ -44,6 +44,7 @@ jobs:
           base64 --decode "$encoded" > "$archive"
           xz -t "$archive"
           echo "822c3b38c65baa7ff71a1ce5bb2c925aa8345bc22bae10341ebd1f1067386a54  $archive" | sha256sum --check --status
+          echo "822c3b38c65baa7ff71a1ce5bb2c925aa8345bc22bae10341ebd1f1067386a54  $archive" | sha256sum --check --status
           if tar -tJf "$archive" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
             echo "Archive contains an unsafe path." >&2
             exit 1
@@ -57,6 +58,7 @@ jobs:
           set -euo pipefail
           rm -rf .bootstrap
           rm -f .github/workflows/import-source.yml
+          rm -f .bootstrap/READY
 
       - name: Verify source install and complete project checks
         run: |
