@@ -8,34 +8,22 @@
 
 - `main` remains at `d7b99e41bd026c325aff87f7b4f53ad1fccf8cf5`, the README-only baseline.
 - The feature branch contains the owner-approved MIT `LICENSE`, Three.js 0.160.0 runtime, OrbitControls, RoomEnvironment and their upstream attribution/license.
-- The root application source has not yet been pushed. The temporary `.bootstrap/` fragments and import workflow from an incomplete transfer have been removed.
-- GitHub Actions reports no workflow runs and no pull request exists. GitHub Pages is not enabled and no public URL exists.
+- The complete application source was pushed by the Windows handoff script at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`. The temporary `.bootstrap/` fragments and importer were removed before the complete source push.
+- GitHub Actions `OPTIX LAB CI` passed on both the branch push and PR events. Draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`. GitHub Pages is not enabled and no public URL exists.
 
-## One-time source push
+## Source push — completed
 
-Use the companion `OPTIX_LAB_RELEASE_HANDOFF.zip` package. It contains the exact source archive and `Finish-OptixLab-SourcePush.ps1`. On Windows 10/11 with Git for Windows and Node.js 24 or newer:
+The source push is complete. The companion script verified the archive checksum, cloned the correct feature branch, preserved the already-reviewed `vendor/three/` files, ran `npm ci` and `npm run check`, then pushed commit `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2` to `feat/optix-foundation-upgrade`. The remote CI workflow passed on both push and pull-request events. This did not merge, publish or change Pages settings, and `main` remains unchanged.
 
-1. Extract the ZIP into a normal writable folder.
-2. Open PowerShell in the extracted folder.
-3. Run:
+## Remaining owner/reviewer steps
 
-   ```powershell
-   Set-ExecutionPolicy -Scope Process Bypass
-   .\Finish-OptixLab-SourcePush.ps1
-   ```
-
-4. Complete the normal Git Credential Manager GitHub sign-in if prompted. Never paste tokens or API keys into chat or the script.
-
-The script fetches the latest feature branch, refuses a dirty worktree or wrong repository, verifies the source archive SHA-256 and safe archive paths, overlays the app source while preserving the reviewed `vendor/three/` files, verifies required source/vendor/workflow files, runs `npm ci --ignore-scripts` and `npm run check`, removes any obsolete bootstrap/import scaffolding, commits and pushes only `feat/optix-foundation-upgrade`. It does not merge, publish, change Pages settings or touch `main`.
-
-## After the source push
-
-1. Check GitHub Actions. The `OPTIX LAB CI` workflow must pass on the feature branch; inspect any failure before proceeding.
-2. Open a review PR from `feat/optix-foundation-upgrade` to `main`. Review the complete diff, source inventory, MIT license, third-party notices and security notes.
-3. An owner/admin must open repository **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. The workflow uses Node.js 24-compatible action releases: `actions/checkout@v7`, `actions/setup-node@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. The Pages artifact step includes hidden files so `dist/.nojekyll` is deployed. `configure-pages` keeps its default `enablement: false` with scoped `pages: read`; it does not attempt to enable Pages using `GITHUB_TOKEN`.
-4. Merge only after PR review and the agreed QA gates. The Pages deploy job is restricted to `main` and requests `pages: write` plus `id-token: write`.
-5. Verify the returned Pages URL from a logged-out browser, including the `/Optix-Lab/` path, same-origin Three.js assets, all 17 sections, WebGL fallback and mobile widths.
-6. Capture genuine screenshots and a short demo recording from that exact deployed commit. Update launch copy only after those checks.
+1. Review [draft PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1): inspect the full diff, source inventory, MIT license, third-party notices and security notes. The push and PR CI runs are green.
+2. Complete browser/device interaction, accessibility, responsive, WebGL fallback and offline-cache QA from a real browser. Keep the PR in draft until the agreed manual gates are complete.
+3. Review third-party image/icon/font/data asset provenance and approve the final release scope.
+4. An owner/admin must open repository **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. The Pages workflow uses Node.js 24-compatible actions and includes hidden files so `dist/.nojekyll` is deployed. `configure-pages` leaves `enablement: false`; no long-lived admin token is embedded.
+5. Mark the PR ready and merge only after review and agreed QA gates. The Pages deploy job is restricted to `main` and requests `pages: write` plus `id-token: write`.
+6. Verify the returned Pages URL from a logged-out browser, including the `/Optix-Lab/` path, same-origin Three.js assets, all 17 sections, WebGL fallback and mobile widths.
+7. Capture genuine screenshots and a short demo recording from that exact deployed commit. Update launch copy only after those checks.
 
 ## Release gates which need an external environment
 
