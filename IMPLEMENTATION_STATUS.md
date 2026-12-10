@@ -157,7 +157,7 @@
 | 122 | Prepare release tag and notes | IMPLEMENTED — NOT VERIFIED | Changelog and v0.1.0 release notes are prepared; no Git tag or GitHub Release has been created. |
 | 123 | Prepare launch media | IMPLEMENTED — NOT VERIFIED | Two branded promotional PNGs and a 15.2-second silent MP4 are prepared for manual social upload. These are illustrative promo assets, not captured application screenshots or a screen recording. |
 | 124 | Prepare LinkedIn post and Typefully draft | IMPLEMENTED — NOT VERIFIED | LinkedIn launch draft saved in Typefully as draft `12570201`; first comment contains the live demo, GitHub repository and OPTIX LAB Notion notes links. It remains unscheduled and unpublished for owner upload/review. |
-| 125 | Final go/no-go decision | BLOCKED | The website is publicly deployed, but complete browser/device QA, asset provenance and formal release sign-off remain outstanding. Live provider/local-model testing is excluded from release acceptance by owner decision. |
+| 125 | Final go/no-go decision | BLOCKED | The website is publicly deployed, but complete browser/device QA and formal release sign-off remain outstanding. Asset provenance is reviewed and documented; live provider/local-model testing is excluded from release acceptance by owner decision. |
 | 126 | Monitor post-launch feedback | BLOCKED | Public site is live; no telemetry, support intake or feedback-monitoring workflow is configured yet. |
 
 ## Commands executed and results
