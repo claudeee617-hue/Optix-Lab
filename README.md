@@ -108,4 +108,4 @@ The project-owned code and original assets are released under the MIT License; s
 
 - Repository: <https://github.com/claudeee617-hue/Optix-Lab>
 - Issues: <https://github.com/claudeee617-hue/Optix-Lab/issues>
-- Live demo: **not yet deployed**
+- Live demo: <https://claudeee617-hue.github.io/Optix-Lab/>
