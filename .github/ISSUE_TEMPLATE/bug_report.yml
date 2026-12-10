@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a reproducible defect in OPTIX LAB.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include API keys, passwords, personal data or private experiment files.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 158 on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Lab or section
+      placeholder: Ray Tracing
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact controls and values used.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or console output
+      description: Redact secrets and personal information.

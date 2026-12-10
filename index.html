@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080d14" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./public/icons/optix-mark.svg" />
+  <title>OPTIX LAB — Interactive Camera Optics Laboratory</title>
+  <meta name="claude:search" content="An interactive 3D camera lens and optics laboratory with a mirrorless camera and a 24–70 mm zoom that can be orbited, cut away and exploded. Users move iris blades, zoom and focus groups, trace light rays, and explore depth of field, bokeh, sensors, stabilisation and lens aberrations in a dark engineering interface. It works like an optics simulator, product configurator and physics teaching tool in one." />
+  <meta name="description" content="Explore Light. Understand Optics. Master Imaging. An interactive 3D camera lens and optics laboratory." />
+  <link rel="stylesheet" href="src/styles/main.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
+  <link rel="stylesheet" href="src/styles/responsive.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.min.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app" class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Laboratory navigation"></aside>
+
+    <main id="main" class="main">
+      <header id="topbar" class="topbar">
+        <div class="topbar-titles">
+          <div id="section-kicker" class="kicker">OPTIX LAB</div>
+          <h1 id="section-title">Overview</h1>
+          <p id="section-subtitle" class="subtitle">Explore Light. Understand Optics. Master Imaging.</p>
+        </div>
+        <div id="topbar-actions" class="topbar-actions"></div>
+      </header>
+
+      <div id="stage" class="stage">
+        <div id="viewport" class="viewport" aria-label="3D camera viewport"></div>
+        <div id="labels-layer" class="labels-layer" aria-hidden="true"></div>
+        <div id="viewport-hud" class="viewport-hud"></div>
+        <section id="lab-panel" class="lab-panel" hidden>
+          <header class="lab-panel-head">
+            <h2 id="lab-title">Lab</h2>
+            <div id="lab-tabs" class="lab-tabs"></div>
+            <button id="lab-toggle" class="icon-btn" data-tip="Expand / collapse lab panel" aria-label="Toggle lab panel">⤢</button>
+          </header>
+          <div id="lab-body" class="lab-body"></div>
+        </section>
+        <div id="webgl-fallback" class="webgl-fallback" hidden>
+          <h2>3D view unavailable</h2>
+          <p id="webgl-fallback-msg">WebGL could not be initialised in this browser, or the 3D library failed to load. All optics labs below still work.</p>
+        </div>
+        <div id="splash" class="splash">
+          <div class="splash-mark"></div>
+          <div class="splash-title">OPTIX LAB</div>
+          <div class="splash-tag">Explore Light. Understand Optics. Master Imaging.</div>
+          <div class="splash-bar"><span></span></div>
+        </div>
+      </div>
+
+      <footer id="bottombar" class="bottombar"></footer>
+    </main>
+
+    <aside id="inspector" class="inspector" aria-label="Inspector"></aside>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

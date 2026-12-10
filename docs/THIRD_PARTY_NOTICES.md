@@ -5,9 +5,9 @@
 - Project: https://threejs.org/
 - Source tag: https://github.com/mrdoob/three.js/tree/r160
 - License: MIT
-- Upstream license file: https://github.com/mrdoob/three.js/blob/r160/LICENSE
+- Upstream license: `vendor/three/LICENSE`
 - Vendored paths: `vendor/three/build/three.module.min.js`, `vendor/three/examples/jsm/`
 
-The vendored runtime and addons are kept at the original upstream tag to preserve the application's existing API baseline. The project does not claim ownership of Three.js. See the upstream license included at `vendor/three/LICENSE`.
+Three.js is a separate third-party component. The OPTIX LAB project license does not replace or modify the upstream Three.js license. The local import map points to this vendored 0.160.0 runtime and the OrbitControls and RoomEnvironment addons.
 
-Other dependencies and assets must be added to this notice only after their exact source and license have been checked.
+Other third-party code, datasets, fonts, photographs and icons must be added here only after their exact source and license have been verified.

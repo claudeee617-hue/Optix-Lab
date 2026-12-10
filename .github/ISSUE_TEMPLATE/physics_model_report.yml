@@ -1,0 +1,31 @@
+name: Physics or model issue
+description: Report a questionable equation, unit, convention or educational approximation.
+title: "[Model]: "
+labels: [physics]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module or lab
+      placeholder: src/optics/ThinLensModel.js
+    validations:
+      required: true
+  - type: textarea
+    id: convention
+    attributes:
+      label: Sign convention, units and assumptions
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference calculation or source
+      description: Provide a hand-computable case, derivation or reliable reference.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected versus observed result
+    validations:
+      required: true

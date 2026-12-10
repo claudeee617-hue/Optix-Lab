@@ -1,0 +1,36 @@
+# Static deployment and rollback runbook
+
+## Current state (10 December 2026)
+
+- The application source is prepared locally; the feature branch contains the MIT license and vendored Three.js runtime/addons, but the full source push is still outstanding.
+- GitHub Pages is not enabled in repository settings. No production deployment, Pages URL, release tag or public announcement exists.
+- The Pages workflow builds and validates the static site, then deploys only when the ref is `main`.
+
+## Preconditions
+
+- Full source is committed to `feat/optix-foundation-upgrade`; branch CI passes; PR is reviewed and approved.
+- `npm ci` and `npm run check` pass from a fresh checkout with the vendored Three.js runtime and addons present.
+- The candidate has been tested under the final `/Optix-Lab/` path, including the service-worker scope and every asset URL.
+- Browser, keyboard, mobile, reduced-motion, WebGL fallback and offline-cache QA are recorded.
+- The MIT project license and third-party asset provenance have been reviewed.
+
+## GitHub Pages via Actions
+
+1. An owner/admin opens repository **Settings → Pages → Build and deployment → Source** and selects **GitHub Actions**. This is a manual repository setting; the workflow intentionally does not try to enable Pages using `GITHUB_TOKEN`.
+2. The build job has `contents: read` and `pages: read`; it checks out source, installs, runs all checks, configures Pages metadata and uploads `dist/`.
+3. The deploy job is guarded by `github.ref == 'refs/heads/main'` and has `pages: write` and `id-token: write`. Do not remove this guard without a reviewed reason.
+4. The workflow uses Node.js 24-compatible actions (`checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, and `deploy-pages@v5`). It includes hidden files in the Pages artifact so `dist/.nojekyll` is preserved. See the official [GitHub Pages custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows) and [deployment action](https://github.com/actions/deploy-pages).
+5. Open the returned Pages URL in a logged-out browser and complete the end-to-end smoke test. Do not add the URL to README until it resolves externally.
+
+The workflow file is not evidence that the Pages setting is enabled or that a deployment succeeded.
+
+## Rollback
+
+1. Identify the last known-good `main` commit and the Pages workflow run that produced its artifact.
+2. Prefer a normal revert commit for a bad application change; do not force-push `main`.
+3. Re-run CI on the revert and deploy the known-good tree through the normal Pages workflow.
+4. Increment `CACHE_NAME` in `sw.js` on the rollback release so service workers replace the incompatible app-shell cache. Confirm the new worker activates and the previous cache is removed.
+5. Verify the live site and key assets from a fresh browser session. If the artifact itself is wrong, use deployment history only after confirming the commit and provenance.
+6. Record the incident, affected commit, workflow run, rollback commit, user-visible impact and follow-up issue.
+
+Never use a force push or delete the source branch as the default rollback mechanism.

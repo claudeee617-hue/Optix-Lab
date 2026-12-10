@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "OPTIX LAB — Interactive Camera Optics Laboratory",
+  "short_name": "OPTIX LAB",
+  "description": "Explore camera optics, lens anatomy, ray paths, aperture, depth of field and sensor imaging in an interactive laboratory.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d14",
+  "theme_color": "#080d14",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./public/icons/optix-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

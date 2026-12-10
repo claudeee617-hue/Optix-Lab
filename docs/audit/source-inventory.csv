@@ -1,0 +1,126 @@
+path,size_bytes,category
+.env.example,504,project configuration
+.github/ISSUE_TEMPLATE/bug_report.yml,1125,GitHub configuration
+.github/ISSUE_TEMPLATE/feature_request.yml,895,GitHub configuration
+.github/ISSUE_TEMPLATE/physics_model_report.yml,823,GitHub configuration
+.github/pull_request_template.md,446,GitHub configuration
+.github/workflows/ci.yml,850,GitHub configuration
+.github/workflows/pages.yml,1324,GitHub configuration
+.gitignore,139,project configuration
+.nojekyll,0,project configuration
+CHANGELOG.md,3053,project documentation / configuration
+CODE_OF_CONDUCT.md,2796,project documentation / configuration
+CONTRIBUTING.md,2738,project documentation / configuration
+IMPLEMENTATION_STATUS.md,30457,project documentation / configuration
+LICENSE,1067,project license
+PACKAGE_MANIFEST.md,1920,project documentation / configuration
+README.md,8340,project documentation / configuration
+SECURITY.md,1389,project documentation / configuration
+docs/GITHUB_HANDOFF.md,3748,documentation / audit
+docs/RELEASE_SCOPE.md,4369,documentation / audit
+docs/THIRD_PARTY_NOTICES.md,673,third-party attribution
+docs/ai-provider-matrix.md,2289,documentation / audit
+docs/ai-proxy.md,4326,documentation / audit
+docs/api-reference.md,4112,documentation / audit
+docs/architecture.md,5677,documentation / audit
+docs/audit/accessibility-review.md,1707,documentation / audit
+docs/audit/control-qa-matrix.csv,9977,documentation / audit
+docs/audit/repository-state.md,1988,documentation / audit
+docs/audit/security-review.md,3179,documentation / audit
+docs/audit/source-inventory.csv,6555,documentation / audit
+docs/audit/source-reconciliation.md,2055,documentation / audit
+docs/audit/validation-report.md,6404,documentation / audit
+docs/community-labels.md,1593,documentation / audit
+docs/deployment.md,3183,documentation / audit
+docs/developer-examples.md,710,documentation / audit
+docs/extension-contract.md,1904,documentation / audit
+docs/launch/linkedin-draft.md,2115,documentation / audit
+docs/offline.md,2274,documentation / audit
+docs/physics-models.md,6655,documentation / audit
+examples/first-order-design.mjs,947,runnable examples
+examples/surface-refraction.mjs,647,runnable examples
+examples/thin-lens.mjs,390,runnable examples
+index.html,3515,web app shell
+manifest.webmanifest,563,web app shell
+package-lock.json,237,project configuration
+package.json,903,project configuration
+public/icons/optix-mark.svg,588,project documentation / configuration
+scripts/build.mjs,1848,tooling
+scripts/check-build.mjs,3892,tooling
+scripts/check-examples.mjs,556,tooling
+scripts/check-secrets.mjs,2027,tooling
+scripts/check-source.mjs,1058,tooling
+scripts/local-ai-proxy.mjs,13890,tooling
+scripts/serve.mjs,2553,tooling
+src/ai/AIContextBuilder.js,2121,application source
+src/ai/privacy/AIPrivacy.js,1636,application source
+src/ai/providers/AIProviderAdapter.js,944,application source
+src/ai/providers/LocalProxyAdapter.js,4163,application source
+src/ai/providers/OpenAICompatibleAdapter.js,6211,application source
+src/ai/streaming/SSEParser.js,1836,application source
+src/app.js,27464,application source
+src/camera/CameraBody.js,12089,application source
+src/camera/CameraRig.js,18628,application source
+src/camera/Geometry.js,8348,application source
+src/camera/LensAssembly.js,17876,application source
+src/camera/Materials.js,6644,application source
+src/content/challenges.js,5090,application source
+src/content/components.js,11678,application source
+src/content/experiments.js,19447,application source
+src/content/sections.js,30120,application source
+src/core/AnimationManager.js,3462,application source
+src/core/CameraController.js,4515,application source
+src/core/SceneManager.js,8103,application source
+src/core/StateManager.js,5134,application source
+src/export/ExperimentSerializer.js,11133,application source
+src/extensions/ExtensionRegistry.js,4909,application source
+src/labs/ApertureView.js,9412,application source
+src/labs/DoFDiagramView.js,7211,application source
+src/labs/FirstOrderLensDesignerView.js,22441,application source
+src/labs/PhotoPreviewView.js,40534,application source
+src/labs/RayDiagramView.js,20731,application source
+src/labs/SensorView.js,11093,application source
+src/labs/StabilizationView.js,8095,application source
+src/labs/SurfaceOpticsLabView.js,17716,application source
+src/labs/canvasUtils.js,12541,application source
+src/main.js,985,application source
+src/optics/AberrationModel.js,9206,application source
+src/optics/DepthOfField.js,2469,application source
+src/optics/ExposureModel.js,4200,application source
+src/optics/FirstOrderLensDesigner.js,11605,application source
+src/optics/RayTracer.js,3484,application source
+src/optics/SensorModel.js,3623,application source
+src/optics/StabilizationModel.js,4058,application source
+src/optics/SurfaceRayTracer.js,19663,application source
+src/optics/ThinLensModel.js,4532,application source
+src/optics/ZoomDesign.js,11319,application source
+src/optics/index.js,465,application source
+src/styles/components.css,39795,application source
+src/styles/main.css,12811,application source
+src/styles/responsive.css,2376,application source
+src/ui/BottomBar.js,5258,application source
+src/ui/ExperimentPanel.js,12856,application source
+src/ui/Icons.js,6302,application source
+src/ui/Inspector.js,14935,application source
+src/ui/OptixAITutor.js,14632,application source
+src/ui/Sidebar.js,4810,application source
+src/ui/Toasts.js,1149,application source
+src/ui/Tooltips.js,2255,application source
+src/ui/TopbarActions.js,6478,application source
+sw.js,2234,web app shell
+tests/unit/aberration-model.test.js,2296,automated tests
+tests/unit/ai-adapter.test.js,6700,automated tests
+tests/unit/ai-privacy-proxy.test.js,2658,automated tests
+tests/unit/ai-provider-contract.test.js,1456,automated tests
+tests/unit/depth-of-field.test.js,992,automated tests
+tests/unit/experiment-serializer.test.js,4316,automated tests
+tests/unit/exposure-sensor.test.js,1645,automated tests
+tests/unit/extension-registry.test.js,3067,automated tests
+tests/unit/first-order-lens-designer.test.js,4163,automated tests
+tests/unit/lab-sections.test.js,1154,automated tests
+tests/unit/local-proxy-server.test.js,4691,automated tests
+tests/unit/ray-tracer.test.js,1301,automated tests
+tests/unit/service-worker.test.js,3275,automated tests
+tests/unit/surface-ray-tracer.test.js,6425,automated tests
+tests/unit/thin-lens.test.js,1364,automated tests
+tests/unit/zoom-stabilization.test.js,1498,automated tests
