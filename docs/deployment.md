@@ -3,7 +3,7 @@
 ## Current state (10 December 2026)
 
 - The full application source is pushed to `feat/optix-foundation-upgrade` at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`. GitHub CI passed on push and pull-request events; draft PR #1 is open for review.
-- GitHub Pages is not enabled in repository settings. No production deployment, Pages URL, release tag or public announcement exists.
+- GitHub Pages is configured with **Source = GitHub Actions** (verified 11 December 2026). No production deployment, Pages URL, release tag or public announcement exists yet.
 - The Pages workflow builds and validates the static site, then deploys only when the ref is `main`.
 
 ## Preconditions
@@ -16,7 +16,7 @@
 
 ## GitHub Pages via Actions
 
-1. An owner/admin opens repository **Settings → Pages → Build and deployment → Source** and selects **GitHub Actions**. This is a manual repository setting; the workflow intentionally does not try to enable Pages using `GITHUB_TOKEN`.
+1. Repository **Settings → Pages → Build and deployment → Source** is already set to **GitHub Actions** (verified 11 December 2026). The workflow intentionally does not try to enable Pages using `GITHUB_TOKEN`.
 2. The build job has `contents: read` and `pages: read`; it checks out source, installs, runs all checks, configures Pages metadata and uploads `dist/`.
 3. The deploy job is guarded by `github.ref == 'refs/heads/main'` and has `pages: write` and `id-token: write`. Do not remove this guard without a reviewed reason.
 4. The workflow uses Node.js 24-compatible actions (`checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, and `deploy-pages@v5`). It includes hidden files in the Pages artifact so `dist/.nojekyll` is preserved. See the official [GitHub Pages custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows) and [deployment action](https://github.com/actions/deploy-pages).
