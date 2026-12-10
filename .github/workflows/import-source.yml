@@ -62,7 +62,7 @@ jobs:
 
       - name: Verify source install and complete project checks
         run: |
-          npm ci --ignore-scripts --offline
+          npm ci --ignore-scripts
           npm run check
 
       - name: Commit imported source to feature branch
