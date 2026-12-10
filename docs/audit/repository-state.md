@@ -5,7 +5,7 @@
 - `main`: `d7b99e41bd026c325aff87f7b4f53ad1fccf8cf5` (starter README-only baseline).
 - Feature branch: `feat/optix-foundation-upgrade`; full source commit: `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`.
 - The feature branch contains the owner-approved MIT `LICENSE`, Three.js 0.160.0 runtime (`vendor/three/build/three.module.min.js`), OrbitControls, RoomEnvironment and upstream MIT notice. The temporary partial `.bootstrap/` fragments and import workflow have been removed.
-- The complete application source is now pushed to the feature branch. `OPTIX LAB CI` passed for both the branch push and pull-request events. Draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`. GitHub Pages is not enabled; no production deployment, release or live URL exists.
+- The complete application source is now pushed to the feature branch. `OPTIX LAB CI` passed for both the branch push and pull-request events. Draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`. GitHub Pages is configured to use GitHub Actions (verified 11 December 2026); no production deployment, release or live URL exists yet.
 - The complete source transfer was performed from the owner's Windows environment using the checksum-verifying `Finish-OptixLab-SourcePush.ps1` handoff script. The feature branch now includes the source, CI workflow, Pages workflow and vendored Three.js runtime/addons.
 
 ## Local source
