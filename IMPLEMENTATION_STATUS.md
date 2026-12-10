@@ -5,11 +5,11 @@
 ## Current snapshot (11 December 2026)
 
 - Source baseline: all 43 files from the supplied ZIP are preserved; the local candidate now includes the optics, AI/BYOK, export, extension, offline and documentation work listed below.
-- Remote `main`: `d7b99e41bd026c325aff87f7b4f53ad1fccf8cf5` (README-only baseline). Feature branch `feat/optix-foundation-upgrade` contains the complete application source at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`, alongside the approved MIT license and vendored Three.js 0.160.0 runtime/addons. Draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`.
-- Current local/remote verification: **82 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.** GitHub Actions `OPTIX LAB CI` passed for both the branch push and pull-request event on the source commit.
+- Remote `main`: `d7b99e41bd026c325aff87f7b4f53ad1fccf8cf5` (README-only baseline). Feature branch `feat/optix-foundation-upgrade` contains the complete application source at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`, alongside the approved MIT license and vendored Three.js 0.160.0 runtime/addons. [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`.
+- Current local/remote verification: **82 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.** GitHub Actions `OPTIX LAB CI` passed for both push and pull-request events on the latest feature-branch HEAD.
 - Automated browser/E2E/visual QA: BLOCKED in this runtime; Chromium navigation to local, file and external URLs is rejected with `ERR_BLOCKED_BY_ADMINISTRATOR`. No real app screenshot or browser pass is claimed.
 - Live provider/API checks: not performed; provider adapter tests use mocks. No real provider credentials or local inference server were available.
-- GitHub Actions: push and pull-request CI both passed. Draft PR #1 is open; GitHub Pages is configured to use GitHub Actions; no live URL exists until the main-branch deployment runs.
+- GitHub Actions: push and pull-request CI both passed on latest HEAD. PR #1 is open and ready for review; GitHub Pages is configured to use GitHub Actions; no live URL exists until the main-branch deployment runs.
 - License: owner approved MIT on 10 December 2026; root `LICENSE` is present on the feature branch and in the local source. Third-party asset-rights audit remains a pre-release gate.
 - Overall result: substantial local engineering implementation; **project-wide completion and public release are not achieved**. Task tally: **57 VERIFIED, 38 IMPLEMENTED — NOT VERIFIED, 17 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
 
@@ -17,7 +17,7 @@
 
 | Phase | Scope | Current state |
 |---|---|---|
-| 0 | Source/repository reconciliation | complete source is pushed to the feature branch; draft PR #1 is open; automated review and browser/asset QA remain outstanding |
+| 0 | Source/repository reconciliation | complete source is pushed to the feature branch; PR #1 is ready for review; CodeRabbit skipped the 124-file PR due its 100-file limit; browser/asset QA remains outstanding |
 | 1 | Build/reproducible workflow | dependency-free install, syntax, example, unit and static-build checks pass locally |
 | 2 | Existing app regression foundation | original optics modules covered by tests; rendered controls/3D remain browser-unverified |
 | 3 | Existing UI/accessibility QA | 45-case manual QA matrix and source accessibility review prepared; browser and device checks blocked |
@@ -153,7 +153,7 @@
 | 118 | Run load/performance checks | BLOCKED | No real device/GPU FPS, startup latency, frame stability or memory-cycle benchmarks were available. |
 | 119 | Freeze feature scope for release candidate | IMPLEMENTED — NOT VERIFIED | `docs/RELEASE_SCOPE.md` freezes the candidate scope and identifies beta/deferred claims; open P0/P1 browser/release gates prevent a final RC freeze. |
 | 120 | Run complete end-to-end smoke test | BLOCKED | End-to-end test from a fresh browser session requires browser runtime and a deployed/public candidate; neither is currently available. |
-| 121 | Verify live demo and repository links | BLOCKED | Full source is on the feature branch; draft PR #1 is open and push/PR CI passed. `main` remains the starter README pending merge, and no Pages deployment/live demo URL exists yet. |
+| 121 | Verify live demo and repository links | BLOCKED | Full source is on the feature branch; PR #1 is ready for review and push/PR CI passed. `main` remains the starter README pending merge, and no Pages deployment/live demo URL exists yet. |
 | 122 | Prepare release tag and notes | IMPLEMENTED — NOT VERIFIED | Unreleased changelog, setup docs and known limitations are prepared; no version tag or GitHub release was created. |
 | 123 | Prepare launch media | BLOCKED | Real 30–60 second screen capture and product screenshots require working browser/WebGL rendering; no mock media used. |
 | 124 | Prepare LinkedIn post and Typefully draft | IMPLEMENTED — NOT VERIFIED | Accurate draft exists in `docs/launch/linkedin-draft.md` with launch claims constrained; no Typefully draft was created and no scheduling/publishing occurred. |
@@ -165,7 +165,7 @@
 ```text
 npm ci --ignore-scripts --offline                          PASS — clean local dependency install (zero third-party npm dependencies)
 npm run check                                              PASS — syntax, common secret-pattern scan, tests, examples, build and static-artifact checks
-  syntax                                                   PASS — 79 JavaScript modules
+  syntax                                                   PASS — 82 JavaScript modules
   unit tests                                               PASS — 78 tests, 0 failures
   runnable examples                                        PASS — 3 examples
   static build                                             PASS — dist/ generated
@@ -176,10 +176,10 @@ Run the same commands in GitHub Actions from a fresh remote checkout after the f
 
 ## Release decisions and external blockers
 
-1. Remote source push, CI and Pages source configuration: COMPLETE. The full source is pushed, push/PR CI passes, draft PR #1 is open, and Pages Source = GitHub Actions is saved. Automated review, browser/device QA and asset-rights review remain before marking the PR ready or merging.
+1. Remote source push, CI and Pages source configuration: COMPLETE. The full source is pushed, push/PR CI passes on latest HEAD, PR #1 is ready for review, and Pages Source = GitHub Actions is saved. CodeRabbit skipped the PR because it exceeds the 100-file limit; manual browser/device QA and asset-rights review remain before production deployment.
 2. Browser QA: no usable browser automation environment; do not mark the 45 manual QA rows as passed.
 3. Three.js: 0.160.0 runtime and the two required addons are vendored on the remote feature branch with the upstream license; the completed source import and remote CI passed. Browser loading under the deployed `/Optix-Lab/` path remains to be tested.
-4. GitHub Pages: repository Pages setting is not enabled and requires an owner/admin to select GitHub Actions in Settings. The workflow deploy is main-only and uses no embedded PAT.
+4. GitHub Pages: repository Pages Source = GitHub Actions is saved. The workflow deploy is restricted to `main` and uses no embedded PAT.
 5. License: MIT was approved and added to the feature branch. Confirm remaining image/icon/font/data asset rights before final open-source release.
 6. BYOK: unit tests use mocked provider responses; a real user-owned key or configured local server and browser CORS/PNA test are needed.
 7. Launch package: actual screenshots/video, release tag, live demo, final go/no-go, LinkedIn publication and Typefully schedule do not exist.
