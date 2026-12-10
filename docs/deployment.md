@@ -22,7 +22,7 @@
 4. The workflow uses Node.js 24-compatible actions (`checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, and `deploy-pages@v5`). It includes hidden files in the Pages artifact so `dist/.nojekyll` is preserved. See the official [GitHub Pages custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows) and [deployment action](https://github.com/actions/deploy-pages).
 5. Open the returned Pages URL in a logged-out browser and complete the end-to-end smoke test. Do not add the URL to README until it resolves externally.
 
-The workflow file is not evidence that the Pages setting is enabled or that a deployment succeeded.
+The successful deployment is verified by run [48622164264](https://github.com/claudeee617-hue/Optix-Lab/actions/runs/48622164264) and the logged-out browser smoke test. For future releases, a workflow file alone is not evidence of deployment success.
 
 ## Rollback
 
