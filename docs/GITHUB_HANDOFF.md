@@ -13,7 +13,7 @@
 
 ## Source push — completed
 
-The source push is complete. The companion script verified the archive checksum, cloned the correct feature branch, preserved the already-reviewed `vendor/three/` files, ran `npm ci` and `npm run check`, then pushed commit `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2` to `feat/optix-foundation-upgrade`. The remote CI workflow passed on both push and pull-request events. This did not merge or publish; GitHub Pages was subsequently configured to use GitHub Actions, and `main` remains unchanged.
+The source push is complete. The companion script verified the archive checksum, cloned the correct feature branch, preserved the reviewed `vendor/three/` files, ran `npm ci` and `npm run check`, and pushed commit `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`. PR #1 merged the source to `main` at `24ac4ab29082807f1071201e75bfeed0dbf5e0a8`; main CI and Pages deployment succeeded.
 
 ## Published state and remaining QA
 
@@ -22,14 +22,14 @@ The source push is complete. The companion script verified the archive checksum,
 3. Review third-party image/icon/font/data asset provenance and approve the final release scope.
 4. GitHub Pages **Source = GitHub Actions** is already configured and was verified in repository settings on 11 December 2026. The Pages workflow uses Node.js 24-compatible actions and includes hidden files so `dist/.nojekyll` is deployed. `configure-pages` leaves `enablement: false`; no long-lived admin token is embedded.
 5. Production Pages deployment is live. The workflow remains restricted to `main` and uses scoped `pages: write` plus `id-token: write` permissions.
-6. Verify the returned Pages URL from a logged-out browser, including the `/Optix-Lab/` path, same-origin Three.js assets, all 17 sections, WebGL fallback and mobile widths.
+6. The logged-out browser confirmed the Pages URL, `/Optix-Lab/` path and active Three.js render. All remaining per-section controls, mobile widths and offline checks still need systematic QA.
 7. Capture genuine screenshots and a short demo recording from that exact deployed commit. Update launch copy only after those checks.
 
 ## Release gates which need an external environment
 
-- Real browser interaction, responsive, accessibility and E2E QA. The current agent container blocks page navigation (`ERR_BLOCKED_BY_ADMINISTRATOR`); no screenshot or browser pass is claimed.
+- The browser agent completed an initial logged-out desktop smoke test, but hit its step budget before all navigation clicks, engineering-lab inputs, mobile sizes, accessibility, offline/PWA and E2E tests. No screenshot/video or full browser pass is claimed.
 - Real Groq/OpenRouter connectivity using a user-owned, restricted credential configured locally; never send a key in chat.
 - Real Ollama/LM Studio checks with a local service running.
-- Asset provenance review, final PR approval, Pages deployment and final go/no-go.
+- Asset provenance review, comprehensive browser/device QA, optional AI provider verification, release media and final go/no-go.
 
 A green local test run is not remote CI, a PR review, browser QA or a public deployment.
