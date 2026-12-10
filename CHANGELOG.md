@@ -1,6 +1,6 @@
 # Changelog
 
-All notable project changes are recorded here. The first public GitHub Pages deployment is live; full device/accessibility and asset-provenance QA remain in progress; live-provider tests are excluded from this release scope.
+All notable project changes are recorded here. The first public GitHub Pages deployment is live; full device/accessibility QA remains in progress; the bundled asset/license inventory has been reviewed and documented; live-provider tests are excluded from this release scope.
 
 ## 0.1.0 — initial public deployment (11 December 2026)
 
@@ -27,6 +27,6 @@ All notable project changes are recorded here. The first public GitHub Pages dep
 ### Known limitations
 - Three.js 0.160.0 runtime, OrbitControls and RoomEnvironment are vendored under `vendor/three/`; the integrated clean-checkout build passed and the deployed browser rendered the 3D camera model.
 - Browser cross-device, accessibility, visual, offline-install and E2E checks remain pending.
-- Owner approved MIT for project-owned code on 10 December 2026; `LICENSE` is present. Third-party asset provenance review remains a release gate.
+- Owner approved MIT for project-owned code on 10 December 2026; `LICENSE` is present. Third-party asset provenance review is documented in `docs/THIRD_PARTY_NOTICES.md`; any future asset additions need the same source/license review.
 - Provider tests use mocked requests; direct browser BYOK and local-model connectivity remain unverified and are not a requirement for this release.
 - The full source is merged to `main` by PR #1. GitHub Pages is live at https://claudeee617-hue.github.io/Optix-Lab/. No separate GitHub release tag, LinkedIn publication or Typefully schedule has been created.
