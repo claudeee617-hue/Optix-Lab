@@ -78,3 +78,19 @@ npm run preview
 The CI and Pages workflow files have been updated to Node.js 24-compatible action releases: `actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-artifact@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. GitHub retired the Node.js 20 runtime on hosted runners on 23 September 2026, so retaining older Node 20 action releases would introduce compatibility failures or forced-runtime warnings. The Pages artifact step explicitly includes hidden files to preserve `dist/.nojekyll`; GitHub's Pages artifact action v5 wraps the Node 24 `upload-artifact` v7 release. `configure-pages` keeps its default `enablement: false`; repository Pages activation was completed separately by saving the GitHub Actions source setting on 11 December 2026.
 
 Both workflow files were parsed locally and statically inspected for action references, Node version, job-level permissions, deployment branch guard and hidden-file inclusion. GitHub Actions now confirms the CI workflow runs successfully for both branch-push and pull-request events. The GitHub Pages deployment workflow has not yet run because its deploy job is intentionally restricted to `main`; the source setting is now configured.
+
+## Expanded logged-out browser QA — 10 December 2026
+
+**Public URL:** https://claudeee617-hue.github.io/Optix-Lab/  
+**Session:** Logged out; no API keys, no external LLM calls, no persistent changes, no publication.
+
+- **Overview:** loaded at 1440px with the three-panel app shell, 3D camera viewport and readouts (50 mm focal length, f/2.8, 46.8° diagonal FOV, 2.50 m focus). No obvious overflow was seen in the inspected desktop frame.
+- **Navigation:** all 17 sidebar items were present; each item could be identified as a button. Clicking Camera Explorer changed the active sidebar state, but its full destination view was not confirmed. The other destinations were not fully opened/inspected because DOM element staleness and the browser step budget limited the run.
+- **Engineering labs:** Lens Designer and Surface Optics were not opened. No numeric inputs were changed; dependent readouts/ray updates remain unverified.
+- **Responsive widths:** the 1440px desktop layout was visually observed only. 768px and 390px were not tested; no automated overflow scan was performed.
+- **Topbar / bottom toolbar:** controls were enumerated and visible/clickable, but most action effects were not verified. The default 1× speed and Assembled mode were visible as active.
+- **AI Tutor:** the pane opened and its consent/privacy controls were visible. No key was entered and no prompt was submitted.
+- **Not tested:** keyboard/tab/Escape, screen reader, console, local/session storage, screenshot/export/import, service-worker/offline replay, PWA install and cross-browser behaviour.
+- **Potential label typo:** the browser automation reported a possible “Abberation Lab” spelling. Source inspection of src/content/sections.js confirms the navigation label is “Aberration Lab”; no code typo was confirmed.
+
+**Result:** partial logged-out smoke only. The site shell and 3D render are verified; per-view interactions, engineering inputs, mobile/responsive, accessibility and offline/E2E remain unverified. This run does not change the release decision to partial QA.

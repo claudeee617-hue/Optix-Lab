@@ -8,7 +8,7 @@
 - Remote `main`: `24ac4ab29082807f1071201e75bfeed0dbf5e0a8` (complete application merged through PR #1). The feature branch retains the source handoff commit `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`, approved MIT license and vendored Three.js runtime/addons. [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is closed/merged.
 - Verification: **82 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.** GitHub Actions `OPTIX LAB CI` passed for push, PR and merged `main`; GitHub Pages deployment passed.
 - Browser QA: PARTIAL PASS. Logged-out desktop smoke confirmed deployed base path, initial app shell, active Three.js camera canvas, five nav groups/17 visible items and AI Tutor panel open. Per-item interaction, engineering-lab numeric inputs, narrow viewports, accessibility and offline/PWA tests remain unverified.
-- Live provider/API checks: not performed; provider adapter tests use mocks. No real provider credentials or local inference server were used in the release verification.
+- Live provider/API checks: intentionally excluded from release acceptance by owner decision. Provider adapter tests use mocks; no real credentials or local inference servers were used, and no live-connectivity claim is made.
 - GitHub Actions: main-branch CI passed and [Pages deployment](https://github.com/claudeee617-hue/Optix-Lab/actions/runs/48622164264) succeeded. Public site: https://claudeee617-hue.github.io/Optix-Lab/.
 - License: owner approved MIT on 10 December 2026; root `LICENSE` is present on `main`. Third-party asset-rights audit remains a post-launch follow-up before wider promotion.
 - Overall result: the public site is deployed and the core source/CI milestones are complete; **full product QA and formal release sign-off are still outstanding**. Task tally: **59 VERIFIED, 38 IMPLEMENTED — NOT VERIFIED, 15 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
@@ -27,7 +27,7 @@
 | 7 | Developer exports | JSON/import/share/report/CSV and First-Order JSON/CSV/SVG implemented; browser download UX unverified |
 | 8 | Advanced optics | First-Order Lens Designer and Surface Optics models are implemented and unit-tested; lab input interaction still needs browser QA |
 | 9 | Developer ecosystem/offline | API docs/examples, local extension contract and PWA shell are committed; install and offline-browser validation remain incomplete |
-| 10 | Release candidate/launch | public website deployment is live; full browser/device/provider/asset QA, release tag/media and final sign-off remain open |
+| 10 | Release candidate/launch | public website deployment is live; full browser/device QA, asset review, release tag/media and final sign-off remain open; live-provider testing is out of scope |
 
 ## Task tracker
 
@@ -39,7 +39,7 @@
 | 004 | Compare ZIP source with repository source | VERIFIED | Reconciliation report records all 43 ZIP files absent from remote main, the starter README remote-only, and no path conflicts. |
 | 005 | Protect current repository work | VERIFIED | `feat/optix-foundation-upgrade` was created from the audited main SHA; `main` was not force-updated or overwritten. |
 | 006 | Reconcile the application source | VERIFIED | Complete application source was pushed from the checksum-verifying Windows handoff to `feat/optix-foundation-upgrade` at `e7c3ff2`; draft PR #1 is open and both push/PR CI passed. |
-| 007 | Audit third-party assets and licenses | IMPLEMENTED — NOT VERIFIED | Three.js 0.160.0 upstream MIT license and glass-data provenance are documented; project MIT decision is approved. Remaining image/icon/font/data asset rights still need a final source-by-source review. |
+| 007 | Audit third-party assets and licenses | VERIFIED | Reviewed the source asset inventory: Three.js 0.160.0 is MIT; RoomEnvironment's documented Google model-viewer source has its Apache-2.0 license and attribution recorded; SCHOTT N-BK7/N-SF5 coefficient sources are linked. The project SVG mark is authored in-repo; no bundled third-party photos, fonts or icon pack were found. Re-audit any future added assets. |
 | 008 | Establish baseline behaviour | BLOCKED | No reliable interactive browser baseline: Chromium headless GPU/EGL initialisation failed; source-level checks are not baseline visual evidence. |
 | 009 | Create the implementation status file | VERIFIED | This file contains all 126 task IDs, statuses, exact evidence and blockers. |
 | 010 | Define the first release boundary | VERIFIED | `docs/RELEASE_SCOPE.md` separates current local candidate, launch-critical gates, beta-only claims and deferred work. |
@@ -152,12 +152,12 @@
 | 117 | Run cross-browser regression | BLOCKED | No usable Chromium, Firefox or WebKit browser automation stack was available; cross-browser matrix is untested. |
 | 118 | Run load/performance checks | BLOCKED | No real device/GPU FPS, startup latency, frame stability or memory-cycle benchmarks were available. |
 | 119 | Freeze feature scope for release candidate | IMPLEMENTED — NOT VERIFIED | `docs/RELEASE_SCOPE.md` freezes the candidate scope and identifies beta/deferred claims; open P0/P1 browser/release gates prevent a final RC freeze. |
-| 120 | Run complete end-to-end smoke test | BLOCKED | Public app is deployed and an initial logged-out overview smoke passed, but every nav item, both engineering-lab inputs, mobile widths, exports, keyboard and offline/PWA flows were not fully exercised. |
+| 120 | Run complete end-to-end smoke test | BLOCKED | Expanded logged-out run confirmed Overview/3D render at 1440px, Camera Explorer active-state change, 17 sidebar button elements and AI Tutor consent display. It did not fully validate remaining views, Lens Designer/Surface Optics numeric updates, 768/390px layouts, keyboard, exports, offline or E2E; browser step budget/stale elements prevented completion. |
 | 121 | Verify live demo and repository links | VERIFIED | PR #1 merged to `main`; public Pages URL https://claudeee617-hue.github.io/Optix-Lab/ loads in a logged-out browser and renders the overview/3D camera. Remaining page interactions are covered by tasks 034–044 and 120. |
 | 122 | Prepare release tag and notes | IMPLEMENTED — NOT VERIFIED | Changelog and v0.1.0 release notes are prepared; no Git tag or GitHub Release has been created. |
-| 123 | Prepare launch media | BLOCKED | Real 30–60 second screen capture and product screenshots require working browser/WebGL rendering; no mock media used. |
-| 124 | Prepare LinkedIn post and Typefully draft | IMPLEMENTED — NOT VERIFIED | Accurate draft exists in `docs/launch/linkedin-draft.md` with launch claims constrained; no Typefully draft was created and no scheduling/publishing occurred. |
-| 125 | Final go/no-go decision | BLOCKED | The website is publicly deployed, but complete browser/device QA, asset provenance, provider/local-model verification and formal release sign-off remain outstanding. |
+| 123 | Prepare launch media | IMPLEMENTED — NOT VERIFIED | Two branded promotional PNGs and a 15.2-second silent MP4 are prepared for manual social upload. These are illustrative promo assets, not captured application screenshots or a screen recording. |
+| 124 | Prepare LinkedIn post and Typefully draft | IMPLEMENTED — NOT VERIFIED | LinkedIn launch draft saved in Typefully as draft `12570201`; first comment contains the live demo, GitHub repository and OPTIX LAB Notion notes links. It remains unscheduled and unpublished for owner upload/review. |
+| 125 | Final go/no-go decision | BLOCKED | The website is publicly deployed, but complete browser/device QA and formal release sign-off remain outstanding. Asset provenance is reviewed and documented; live provider/local-model testing is excluded from release acceptance by owner decision. |
 | 126 | Monitor post-launch feedback | BLOCKED | Public site is live; no telemetry, support intake or feedback-monitoring workflow is configured yet. |
 
 ## Commands executed and results
@@ -176,11 +176,11 @@ The same checks passed in GitHub Actions on the feature branch and on merged `ma
 
 ## Release decisions and external blockers
 
-1. Source transfer, merge, main CI and Pages deployment: COMPLETE. PR #1 merged; production URL is live and the initial desktop smoke passed. CodeRabbit skipped the 124-file PR because it exceeds the 100-file limit; comprehensive browser/device QA and asset-rights review remain.
+1. Source transfer, merge, main CI and Pages deployment: COMPLETE. PR #1 merged; production URL is live and the initial desktop smoke passed. CodeRabbit skipped the 124-file PR because it exceeds the 100-file limit; comprehensive browser/device QA remains; the bundled asset/license inventory is reviewed and documented.
 2. Browser QA: partial pass only. Do not mark the 45 manual QA rows as passed; per-item navigation, both engineering labs, mobile breakpoints, keyboard/screen-reader and offline/PWA checks remain unverified.
 3. Three.js: 0.160.0 runtime and the two required addons are vendored on the remote feature branch with the upstream license; the completed source import and remote CI passed. Browser loading under the deployed `/Optix-Lab/` path remains to be tested.
 4. GitHub Pages: repository Pages Source = GitHub Actions is saved. The workflow deploy is restricted to `main` and uses no embedded PAT.
-5. License: MIT was approved and added to the feature branch. Confirm remaining image/icon/font/data asset rights before final open-source release.
-6. BYOK: unit tests use mocked provider responses; a real user-owned key or configured local server and browser CORS/PNA test are needed.
-7. Launch package: actual screenshots/video, release tag, live demo, final go/no-go, LinkedIn publication and Typefully schedule do not exist.
+5. License: MIT was approved and added to the feature branch. Asset inventory and required third-party license/source notices are recorded in `docs/THIRD_PARTY_NOTICES.md`; repeat the review for future additions.
+6. BYOK: live provider/local-model connectivity is unverified and intentionally out of release scope; mock adapter tests remain the available automated evidence.
+7. Launch package: branded promotional images and a short MP4 are prepared; actual in-app screen capture, release tag and formal go/no-go remain open. The Typefully LinkedIn draft and its links are saved but not scheduled or published.
 8. Post-launch monitoring is deferred until a public launch; no prompt/key telemetry has been added.

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable project changes are recorded here. The first public GitHub Pages deployment is live; full device/accessibility/provider QA remains in progress.
+All notable project changes are recorded here. The first public GitHub Pages deployment is live; full device/accessibility QA remains in progress; the bundled asset/license inventory has been reviewed and documented; live-provider tests are excluded from this release scope.
 
 ## 0.1.0 — initial public deployment (11 December 2026)
 
@@ -22,11 +22,11 @@ All notable project changes are recorded here. The first public GitHub Pages dep
 - 78 unit tests pass across 16 test files.
 - All three runnable examples pass.
 - Secret-pattern scan and static build artifact checks pass.
-- The clean-checkout remote GitHub Actions CI and GitHub Pages deployment passed. A logged-out desktop smoke test confirmed the base path, app shell, Three.js camera canvas, five navigation groups with 17 visible items, and AI Tutor panel. Full interaction, mobile, accessibility and live-provider QA are still open.
+- The clean-checkout remote GitHub Actions CI and GitHub Pages deployment passed. A logged-out desktop smoke test confirmed the base path, app shell, Three.js camera canvas, five navigation groups with 17 visible items, and AI Tutor panel. Full interaction, mobile and accessibility QA plus asset provenance review are still open. Live-provider connectivity is intentionally outside this release scope.
 
 ### Known limitations
 - Three.js 0.160.0 runtime, OrbitControls and RoomEnvironment are vendored under `vendor/three/`; the integrated clean-checkout build passed and the deployed browser rendered the 3D camera model.
 - Browser cross-device, accessibility, visual, offline-install and E2E checks remain pending.
-- Owner approved MIT for project-owned code on 10 December 2026; `LICENSE` is present. Third-party asset provenance review remains a release gate.
-- Provider tests use mocked requests; direct browser BYOK and local-model connectivity must be tested in a user's browser/environment.
+- Owner approved MIT for project-owned code on 10 December 2026; `LICENSE` is present. Third-party asset provenance review is documented in `docs/THIRD_PARTY_NOTICES.md`; any future asset additions need the same source/license review.
+- Provider tests use mocked requests; direct browser BYOK and local-model connectivity remain unverified and are not a requirement for this release.
 - The full source is merged to `main` by PR #1. GitHub Pages is live at https://claudeee617-hue.github.io/Optix-Lab/. No separate GitHub release tag, LinkedIn publication or Typefully schedule has been created.
