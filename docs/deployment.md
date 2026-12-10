@@ -2,13 +2,13 @@
 
 ## Current state (11 December 2026)
 
-- The full application source is pushed to `feat/optix-foundation-upgrade` at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`. GitHub CI passed on push and pull-request events; PR #1 is open and ready for review.
-- GitHub Pages is configured with **Source = GitHub Actions** (verified 11 December 2026). No production deployment, Pages URL, release tag or public announcement exists yet.
+- The full application source was merged to `main` via PR #1 at `24ac4ab29082807f1071201e75bfeed0dbf5e0a8`. GitHub CI passed on `main` and the Pages deployment completed successfully.
+- GitHub Pages is configured with **Source = GitHub Actions** and the production site is live: https://claudeee617-hue.github.io/Optix-Lab/. Deployment run: https://github.com/claudeee617-hue/Optix-Lab/actions/runs/48622164264. Initial logged-out desktop smoke test passed for base path, app shell and 3D camera rendering; full interaction/mobile QA remains open.
 - The Pages workflow builds and validates the static site, then deploys only when the ref is `main`.
 
 ## Preconditions
 
-- Full source is committed to `feat/optix-foundation-upgrade`; branch CI passes; PR is reviewed and approved.
+- Full source is merged to `main`; main-branch CI and Pages deployment pass. Full visual, responsive and accessibility QA is not yet complete.
 - `npm ci` and `npm run check` pass from a fresh checkout with the vendored Three.js runtime and addons present.
 - The candidate has been tested under the final `/Optix-Lab/` path, including the service-worker scope and every asset URL.
 - Browser, keyboard, mobile, reduced-motion, WebGL fallback and offline-cache QA are recorded.
