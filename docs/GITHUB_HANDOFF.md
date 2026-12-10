@@ -32,4 +32,4 @@ The source push is complete. The companion script verified the archive checksum,
 - Real Ollama/LM Studio checks with a local service running.
 - Asset provenance review, comprehensive browser/device QA, optional AI provider verification, release media and final go/no-go.
 
-A green local test run is not remote CI, a PR review, browser QA or a public deployment.
+A green CI run and initial desktop smoke do not replace complete cross-device, accessibility, offline/PWA, live-provider or asset-provenance validation.
