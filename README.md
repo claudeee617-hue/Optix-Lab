@@ -6,7 +6,7 @@
 
 ## Project status
 
-This repository is being prepared for its first public source release. The full application source is ready in the local handoff package but has not yet been pushed to GitHub. The feature branch currently contains the owner-approved MIT license, Three.js 0.160.0 runtime/addons and attribution, while `main` remains the starter README. The earlier incomplete archive staging has been removed. GitHub Pages is not enabled and **there is no verified live demo URL yet.** The implementation preserves the original 3D camera and 15 baseline learning sections, plus two engineering labs. It includes 10 guided experiments and 6 photography challenges. Publication remains gated on the complete source push, CI, PR review, browser QA and Pages deployment.
+**Release status (10 December 2026):** The complete application source is now pushed to `feat/optix-foundation-upgrade` at commit [`e7c3ff2`](https://github.com/claudeee617-hue/Optix-Lab/commit/e7c3ff210309cc43164382c8bb3f6dc4f9e374f2). GitHub Actions CI passed on both the branch push and pull-request events. Draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`; `main` remains the starter README until review and merge. GitHub Pages is not yet enabled and **there is no verified live demo URL yet.** Manual browser/device QA, real AI-provider/local-model tests and remaining third-party asset-rights review are still open. The implementation preserves the original 3D camera and 15 baseline learning sections, plus two engineering labs. It includes 10 guided experiments and 6 photography challenges. This repository is not yet publicly deployed.
 
 ## What is in the application
 
