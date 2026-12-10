@@ -3,10 +3,10 @@
 - Repository: https://github.com/claudeee617-hue/Optix-Lab
 - Visibility/default branch: public / `main`
 - `main`: `d7b99e41bd026c325aff87f7b4f53ad1fccf8cf5` (starter README-only baseline).
-- Feature branch: `feat/optix-foundation-upgrade`; latest verified cleanup commit: `5e44511dde992d2bdba5d24e40ab422a9422e01a`.
+- Feature branch: `feat/optix-foundation-upgrade`; full source commit: `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`.
 - The feature branch contains the owner-approved MIT `LICENSE`, Three.js 0.160.0 runtime (`vendor/three/build/three.module.min.js`), OrbitControls, RoomEnvironment and upstream MIT notice. The temporary partial `.bootstrap/` fragments and import workflow have been removed.
-- Full application source is not yet pushed; no Actions workflow runs or PRs exist. GitHub Pages is not enabled; no deployment, release or live URL exists.
-- Repository permissions reported admin/push access for the connected account. The available GitHub connector can edit individual text files and Git objects, but it cannot upload a local binary archive or push the local working tree. The container also has no GitHub CLI or configured Git credential.
+- The complete application source is now pushed to the feature branch. `OPTIX LAB CI` passed for both the branch push and pull-request events. Draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`. GitHub Pages is not enabled; no production deployment, release or live URL exists.
+- The complete source transfer was performed from the owner's Windows environment using the checksum-verifying `Finish-OptixLab-SourcePush.ps1` handoff script. The feature branch now includes the source, CI workflow, Pages workflow and vendored Three.js runtime/addons.
 
 ## Local source
 
@@ -15,4 +15,4 @@
 - The source import map uses same-origin paths under `vendor/three/`; the archive excludes the large vendored files because they already exist on the feature branch and the handoff script explicitly verifies and preserves them.
 - `main` was not changed. The Windows PowerShell handoff script in the companion package fetches the feature branch, verifies the archive, runs `npm ci` and `npm run check`, and pushes only the feature branch.
 
-A passing local test/build does not mean code has been pushed, remote CI has passed, a PR has been reviewed or Pages has deployed.
+A passing CI run does not mean a PR has been reviewed/merged, browser QA has passed or Pages has deployed.
