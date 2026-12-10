@@ -17,7 +17,7 @@ The candidate preserves the 15 baseline navigation sections, 10 guided experimen
 
 ## Launch-critical gates still open
 
-1. Source push and remote CI are complete; draft PR #1 is open. Automated review and the remaining browser/asset QA are the outstanding review gates before merging.
+1. Source push and remote CI are complete; PR #1 is ready for review. CodeRabbit declined due its 100-file limit; manual source review, browser QA and asset review remain before merging.
 2. Complete a real browser visual/interaction audit for all sections and six requested widths (360, 390, 768, 1024, 1440, 1920 px), including keyboard, touch, reduced motion, WebGL fallback and offline cache replay.
 3. The complete source push and remote CI have verified that vendored Three.js 0.160.0 and its required addons are preserved and copied into `dist/vendor/three/`. Browser loading under the `/Optix-Lab/` project subpath still needs a real browser check.
 4. Owner approved the MIT License for project-owned code on 10 December 2026; retain separate upstream notices for Three.js and confirm any remaining third-party asset rights before public release.
