@@ -5,11 +5,11 @@
 ## Current snapshot (10 December 2026)
 
 - Source baseline: all 43 files from the supplied ZIP are preserved; the local candidate now includes the optics, AI/BYOK, export, extension, offline and documentation work listed below.
-- Remote `main`: `d7b99e41bd026c325aff87f7b4f53ad1fccf8cf5` (README-only baseline). Feature branch `feat/optix-foundation-upgrade` contains the approved MIT license and Three.js 0.160.0 runtime/addons, but not the complete application source. Its incomplete bootstrap upload and importer workflow have been removed; latest cleanup commit is `5e44511dde992d2bdba5d24e40ab422a9422e01a`.
-- Current local check: **79 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.**
+- Remote `main`: `d7b99e41bd026c325aff87f7b4f53ad1fccf8cf5` (README-only baseline). Feature branch `feat/optix-foundation-upgrade` contains the complete application source at `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`, alongside the approved MIT license and vendored Three.js 0.160.0 runtime/addons. Draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open against `main`.
+- Current local/remote verification: **82 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.** GitHub Actions `OPTIX LAB CI` passed for both the branch push and pull-request event on the source commit.
 - Automated browser/E2E/visual QA: BLOCKED in this runtime; Chromium navigation to local, file and external URLs is rejected with `ERR_BLOCKED_BY_ADMINISTRATOR`. No real app screenshot or browser pass is claimed.
 - Live provider/API checks: not performed; provider adapter tests use mocks. No real provider credentials or local inference server were available.
-- GitHub Actions: zero workflow runs and no PRs. GitHub Pages is not enabled; no live URL.
+- GitHub Actions: push and pull-request CI both passed. Draft PR #1 is open; GitHub Pages is not enabled and no live URL exists.
 - License: owner approved MIT on 10 December 2026; root `LICENSE` is present on the feature branch and in the local source. Third-party asset-rights audit remains a pre-release gate.
 - Overall result: substantial local engineering implementation; **project-wide completion and public release are not achieved**. Task tally: **54 VERIFIED, 40 IMPLEMENTED — NOT VERIFIED, 18 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
 
@@ -17,12 +17,12 @@
 
 | Phase | Scope | Current state |
 |---|---|---|
-| 0 | Source/repository reconciliation | source extracted and audited; feature branch has MIT/vendor scaffold; complete source push/PR remains outstanding |
+| 0 | Source/repository reconciliation | complete source is pushed to the feature branch; draft PR #1 is open; review/merge remains outstanding |
 | 1 | Build/reproducible workflow | dependency-free install, syntax, example, unit and static-build checks pass locally |
 | 2 | Existing app regression foundation | original optics modules covered by tests; rendered controls/3D remain browser-unverified |
 | 3 | Existing UI/accessibility QA | 45-case manual QA matrix and source accessibility review prepared; browser and device checks blocked |
 | 4 | Repository documentation | README, physics, architecture, contribution, security, changelog, issue templates and launch docs exist locally |
-| 5 | CI/static deployment | CI and main-only Pages workflow included in source package; no remote Actions run or deployment until source push/admin setting |
+| 5 | CI/static deployment | remote CI passed on push and pull-request events; Pages workflow is committed and main-only; owner/admin Pages setting and production deployment remain outstanding |
 | 6 | BYOK AI | Groq/OpenRouter direct adapters, local proxy, local inference routes, shared provider interface, SSE and Tutor UI implemented; live provider/browser integration unverified |
 | 7 | Developer exports | JSON/import/share/report/CSV and First-Order JSON/CSV/SVG implemented; browser download UX unverified |
 | 8 | Advanced optics | First-Order Lens Designer and sequential spherical/plane Surface Optics calculations implemented and unit-tested; lab UI browser QA pending |
@@ -176,10 +176,10 @@ Run the same commands in GitHub Actions from a fresh remote checkout after the f
 
 ## Release decisions and external blockers
 
-1. Remote source push and PR: the incomplete temporary upload has been cleaned from the feature branch. Run the companion `Finish-OptixLab-SourcePush.ps1` handoff on Windows; create and review a PR only after the full source push and clean remote CI succeed.
+1. Remote source push and PR: COMPLETE. The Windows handoff pushed the complete source to `feat/optix-foundation-upgrade`; GitHub CI passed on push and PR events. Draft PR #1 is open. Review the full diff and complete the remaining QA gates before marking the PR ready or merging.
 2. Browser QA: no usable browser automation environment; do not mark the 45 manual QA rows as passed.
-3. Three.js: 0.160.0 runtime and the two required addons are vendored on the remote feature branch with the upstream license; source import-map and build handoff target same-origin vendor paths. The integrated source push/CI must verify the tree, then browser loading must be tested.
-4. GitHub Pages: repository Pages setting is not enabled and requires an owner/admin to select GitHub Actions in Settings; workflow deploy is main-only and no PAT is embedded.
+3. Three.js: 0.160.0 runtime and the two required addons are vendored on the remote feature branch with the upstream license; the completed source import and remote CI passed. Browser loading under the deployed `/Optix-Lab/` path remains to be tested.
+4. GitHub Pages: repository Pages setting is not enabled and requires an owner/admin to select GitHub Actions in Settings. The workflow deploy is main-only and uses no embedded PAT.
 5. License: MIT was approved and added to the feature branch. Confirm remaining image/icon/font/data asset rights before final open-source release.
 6. BYOK: unit tests use mocked provider responses; a real user-owned key or configured local server and browser CORS/PNA test are needed.
 7. Launch package: actual screenshots/video, release tag, live demo, final go/no-go, LinkedIn publication and Typefully schedule do not exist.
