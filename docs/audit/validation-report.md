@@ -49,7 +49,7 @@ The exact manual coverage list is `docs/audit/control-qa-matrix.csv`; all browse
 ## External / release checks not run
 
 - GitHub Actions: `OPTIX LAB CI` passed on the completed source-push event and on the pull-request event for head commit `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`. The remote job completed successfully, including checkout, Node setup, clean install, full validation/build and static artifact upload.
-- Pull request: draft [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open from `feat/optix-foundation-upgrade` to `main`. `main` remains the README-only baseline pending review and merge.
+- Pull request: [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is open from `feat/optix-foundation-upgrade` to `main`. `main` remains the README-only baseline pending review and merge.
 - GitHub Pages: repository Settings was changed from “Deploy from a branch” to **GitHub Actions** on 11 December 2026 and the saved state was visually confirmed. No deployment or production URL exists yet; deployment waits for a successful main-branch Pages workflow.
 - Real Groq/OpenRouter: no user-owned key was supplied; adapters were tested with mocked `fetch` responses only.
 - Ollama/LM Studio: no local inference service was running; local proxy/adapters were tested against mocks.
