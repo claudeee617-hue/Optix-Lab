@@ -27,7 +27,7 @@
 2. Direct browser BYOK is inherently inspectable by page JavaScript. Recommend the local proxy and restricted/revocable keys.
 3. Localhost proxy remains exposed to other local software/browser extensions and loopback-origin risks. It is not a hardened multi-user server.
 4. Provider CORS/PNA and actual API auth/stream behaviour were not live-tested with real account keys.
-5. Dependency vulnerability/secret scanning in GitHub Actions has not been run; the local app uses no npm runtime packages, but Three.js is still a remote dependency.
+5. The clean install's npm audit reported zero vulnerabilities for the lockfile package, and GitHub CI runs a lightweight common-key pattern scan. This is not a comprehensive software-composition or secret scanner; add a dedicated SCA/secret-scanning action before broad adoption. Three.js is vendored and retains its upstream MIT notice.
 6. Production domain/origin allow-list, reverse-proxy policy and public deployment hardening are pending.
 7. No penetration test or formal security certification has been completed.
 
