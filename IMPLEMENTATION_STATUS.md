@@ -6,11 +6,11 @@
 
 - Source baseline: all 43 files from the supplied ZIP are preserved; the optics, AI/BYOK, export, extension, offline and documentation work is merged to `main`.
 - Remote `main`: `24ac4ab29082807f1071201e75bfeed0dbf5e0a8` (complete application merged through PR #1). The feature branch retains the source handoff commit `e7c3ff210309cc43164382c8bb3f6dc4f9e374f2`, approved MIT license and vendored Three.js runtime/addons. [PR #1](https://github.com/claudeee617-hue/Optix-Lab/pull/1) is closed/merged.
-- Current local/remote verification: **82 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.** GitHub Actions `OPTIX LAB CI` passed for both push and pull-request events on the latest feature-branch HEAD.
+- Verification: **82 JavaScript modules syntax-checked; 78 unit tests passing across 16 test files; 3 runnable examples passing; common provider-key pattern scan passing; static build and built-artifact checks passing.** GitHub Actions `OPTIX LAB CI` passed for push, PR and merged `main`; GitHub Pages deployment passed.
 - Browser QA: PARTIAL PASS. Logged-out desktop smoke confirmed deployed base path, initial app shell, active Three.js camera canvas, five nav groups/17 visible items and AI Tutor panel open. Per-item interaction, engineering-lab numeric inputs, narrow viewports, accessibility and offline/PWA tests remain unverified.
-- Live provider/API checks: not performed; provider adapter tests use mocks. No real provider credentials or local inference server were available.
+- Live provider/API checks: not performed; provider adapter tests use mocks. No real provider credentials or local inference server were used in the release verification.
 - GitHub Actions: main-branch CI passed and [Pages deployment](https://github.com/claudeee617-hue/Optix-Lab/actions/runs/48622164264) succeeded. Public site: https://claudeee617-hue.github.io/Optix-Lab/.
-- License: owner approved MIT on 10 December 2026; root `LICENSE` is present on the feature branch and in the local source. Third-party asset-rights audit remains a pre-release gate.
+- License: owner approved MIT on 10 December 2026; root `LICENSE` is present on `main`. Third-party asset-rights audit remains a post-launch follow-up before wider promotion.
 - Overall result: the public site is deployed and the core source/CI milestones are complete; **full product QA and formal release sign-off are still outstanding**. Task tally: **59 VERIFIED, 38 IMPLEMENTED — NOT VERIFIED, 15 BLOCKED and 14 DEFERRED** (126 total). The tracker distinguishes tested code, browser-unverified work, external blockers and intentionally deferred features.
 
 ## Phase summary
@@ -21,12 +21,12 @@
 | 1 | Build/reproducible workflow | dependency-free install, syntax, example, unit and static-build checks pass locally |
 | 2 | Existing app regression foundation | original optics modules covered by tests; initial 3D viewport rendering is verified in a live browser; full controls remain unverified |
 | 3 | Existing UI/accessibility QA | 45-case manual QA matrix and source accessibility review prepared; initial desktop shell smoke passed; full device/accessibility checks remain unverified |
-| 4 | Repository documentation | README, physics, architecture, contribution, security, changelog, issue templates and launch docs exist locally |
+| 4 | Repository documentation | README, physics, architecture, contribution, security, changelog, issue templates and launch docs are committed to `main` |
 | 5 | CI/static deployment | main CI and main-only GitHub Pages deployment passed; public site is live; link and initial desktop smoke verified |
 | 6 | BYOK AI | Groq/OpenRouter direct adapters, local proxy, local inference routes, shared provider interface, SSE and Tutor UI implemented; live provider/browser integration unverified |
 | 7 | Developer exports | JSON/import/share/report/CSV and First-Order JSON/CSV/SVG implemented; browser download UX unverified |
-| 8 | Advanced optics | First-Order Lens Designer and sequential spherical/plane Surface Optics calculations implemented and unit-tested; lab UI browser QA pending |
-| 9 | Developer ecosystem/offline | API docs/examples, local extension contract and PWA shell implemented; package, embed, install and offline-browser validation not complete |
+| 8 | Advanced optics | First-Order Lens Designer and Surface Optics models are implemented and unit-tested; lab input interaction still needs browser QA |
+| 9 | Developer ecosystem/offline | API docs/examples, local extension contract and PWA shell are committed; install and offline-browser validation remain incomplete |
 | 10 | Release candidate/launch | public website deployment is live; full browser/device/provider/asset QA, release tag/media and final sign-off remain open |
 
 ## Task tracker
