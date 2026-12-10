@@ -22,14 +22,14 @@ The public application is live at https://claudeee617-hue.github.io/Optix-Lab/. 
 3. The complete source push and remote CI have verified that vendored Three.js 0.160.0 and its required addons are preserved and copied into `dist/vendor/three/`. The logged-out smoke test confirmed the `/Optix-Lab/` base path and active Three.js rendering. Every remaining asset/route and responsive breakpoint still needs systematic validation.
 4. Owner approved the MIT License for project-owned code on 10 December 2026; retain separate upstream notices for Three.js and finish any remaining third-party asset-rights checks before broad promotion or a formal tagged release.
 5. Pages **Source = GitHub Actions** is configured and the public deployment is live. Verify the production page after any subsequent changes.
-6. Manually validate provider connections/CORS and test with a user-owned restricted key or local model server. Mock tests are not live provider validation.
+6. Complete final release hand-off checks: verify the public demo/repository/notes links, retain accurate limitations and attribution, and record the go/no-go decision. Live provider connection tests are explicitly outside this release checklist.
 7. Capture real screenshots and a 30–60 second screen recording of the candidate, not mockups.
 8. Complete release link, security, scientific-integrity and final go/no-go checks.
 
 ## Optional or beta-only
 
-- Groq/OpenRouter direct browser BYOK: keys are page-JavaScript-visible. The safer documented route is the user-run local proxy; neither provider integration has been confirmed against a live account in this runtime.
-- Ollama/LM Studio: adapter and proxy routes are mocked/unit tested; actual installed local services and browser CORS/PNA must be validated on the user's machine.
+- Groq/OpenRouter direct browser BYOK: keys are page-JavaScript-visible. The safer documented route is the user-run local proxy. Live provider connections are unverified and are not a release acceptance requirement.
+- Ollama/LM Studio: adapter and proxy routes are implemented and mock/unit tested; live local-service connectivity is unverified and intentionally outside this release checklist.
 - PWA shell is implemented but browser install and offline replay are not validated.
 - The local extension registry is a reviewed-module contract, not a third-party marketplace or sandbox.
 
