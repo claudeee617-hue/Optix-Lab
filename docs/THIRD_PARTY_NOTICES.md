@@ -12,6 +12,16 @@ Three.js is a separate third-party component. The OPTIX LAB project license does
 
 Other third-party code, datasets, fonts, photographs and icons must be added here only after their exact source and license have been verified.
 
+## IBM Plex Sans and IBM Plex Mono
+
+- Project: https://github.com/IBM/plex
+- Distribution used: the `@fontsource/ibm-plex-sans` and `@fontsource/ibm-plex-mono` npm packages (version 5.x), Latin subset, weights 400, 500 and 600 as WOFF2.
+- License: SIL Open Font License 1.1.
+- Upstream licenses: `vendor/fonts/LICENSE-IBM-Plex-Sans.txt` and `vendor/fonts/LICENSE-IBM-Plex-Mono.txt`.
+- Vendored paths: `vendor/fonts/*.woff2`, referenced from `src/styles/premium.css`.
+
+The fonts are served from the same origin, so the interface makes no request to a font CDN.
+
 ## Google model-viewer — RoomEnvironment source provenance
 
 - Project: https://github.com/google/model-viewer

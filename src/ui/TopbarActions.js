@@ -14,24 +14,39 @@ export class TopbarActions {
     this.el = el; this.ctx = ctx;
     const st = ctx.state;
     el.innerHTML = `
-      ${TOGGLES.map(([k, ic, tip]) => `<button class="icon-btn hide-sm" data-toggle="${k}" aria-pressed="false" aria-label="${tip}" data-tip="${tip}">${icon(ic)}</button>`).join('')}
-      <div class="menu-wrap">
-        <button class="btn sm" data-presets aria-haspopup="menu" aria-expanded="false" data-tip="Photography presets set real lens & exposure parameters">${icon('presets')}<span class="hide-sm">Presets</span></button>
-        <div class="menu" role="menu" hidden>
-          <div class="menu-title">Photography presets</div>
-          ${Object.entries(PRESETS).map(([k, p]) => `<button role="menuitem" data-preset="${k}">${p.label}<small>${p.summary || ''}</small></button>`).join('')}
-        </div>
+      <div class="tb-group">
+        ${TOGGLES.map(([k, ic, tip]) => `<button class="icon-btn hide-sm" data-toggle="${k}" aria-pressed="false" aria-label="${tip}" data-tip="${tip}">${icon(ic)}</button>`).join('')}
       </div>
-      <button class="btn sm" data-ai type="button" aria-label="Open OPTIX AI tutor" data-tip="Optional AI tutor; bring your own key">AI Tutor</button>
-      <button class="btn sm" data-share type="button" aria-label="Create a safe share link" data-tip="Copies a link containing simulation settings only">Share</button>
-      <button class="btn sm" data-report type="button" aria-label="Export experiment report">Report</button>
-      <button class="btn sm hide-sm" data-csv type="button" aria-label="Export experiment parameters as CSV">CSV</button>
-      <button class="icon-btn" data-export type="button" aria-label="Export experiment configuration" data-tip="Export reproducible experiment settings">${icon('download')}</button>
-      <button class="icon-btn" data-import type="button" aria-label="Import experiment configuration" data-tip="Import a validated OPTIX LAB configuration">${icon('upload')}</button>
-      <input class="visually-hidden" data-import-file type="file" accept="application/json,.json" tabindex="-1" aria-label="Choose OPTIX LAB experiment JSON file" />
-      <button class="icon-btn hide-sm" data-shot aria-label="Capture screenshot" data-tip="Capture screenshot">${icon('screenshot')}</button>
-      <button class="icon-btn" data-full aria-label="Toggle full screen" data-tip="Full screen">${icon('fullscreen')}</button>
-      <button class="icon-btn drawer-toggle" data-drawer aria-label="Open inspector" data-tip="Inspector">${icon('sliders')}</button>`;
+      <span class="tb-sep hide-sm" aria-hidden="true"></span>
+      <div class="tb-group">
+        <div class="menu-wrap">
+          <button class="btn sm" data-presets aria-haspopup="menu" aria-expanded="false" data-tip="Photography presets set real lens & exposure parameters">${icon('presets')}<span class="hide-sm">Presets</span></button>
+          <div class="menu" role="menu" hidden>
+            <div class="menu-title">Photography presets</div>
+            ${Object.entries(PRESETS).map(([k, p]) => `<button role="menuitem" data-preset="${k}">${p.label}<small>${p.summary || ''}</small></button>`).join('')}
+          </div>
+        </div>
+        <button class="btn sm" data-ai type="button" aria-label="Open OPTIX AI tutor" data-tip="Optional AI tutor; bring your own key">AI Tutor</button>
+      </div>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <div class="tb-group">
+        <button class="btn sm hide-sm" data-share type="button" aria-label="Create a safe share link" data-tip="Copies a link containing simulation settings only">Share</button>
+        <div class="menu-wrap">
+          <button class="btn sm" data-export-menu aria-haspopup="menu" aria-expanded="false" data-tip="Reports, exports and import">Export<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <div class="menu" role="menu" hidden>
+            <div class="menu-title">Share, export and import</div>
+            <button role="menuitem" data-share-item type="button" aria-label="Create a safe share link">Copy share link<small>Settings only</small></button>
+            <button role="menuitem" data-report type="button" aria-label="Export experiment report">Experiment report<small>Markdown</small></button>
+            <button role="menuitem" data-csv type="button" aria-label="Export experiment parameters as CSV">Parameters<small>CSV</small></button>
+            <button role="menuitem" data-export type="button" aria-label="Export experiment configuration">Settings<small>JSON</small></button>
+            <button role="menuitem" data-import type="button" aria-label="Import experiment configuration">Import settings<small>JSON</small></button>
+            <button role="menuitem" data-shot type="button" aria-label="Capture screenshot">Screenshot<small>Image</small></button>
+          </div>
+        </div>
+        <input class="visually-hidden" data-import-file type="file" accept="application/json,.json" tabindex="-1" aria-label="Choose OPTIX LAB experiment JSON file" />
+        <button class="icon-btn" data-full aria-label="Toggle full screen" data-tip="Full screen">${icon('fullscreen')}</button>
+        <button class="icon-btn drawer-toggle" data-drawer aria-label="Open inspector" data-tip="Inspector">${icon('sliders')}</button>
+      </div>`;
 
     // hamburger lives at the start of the topbar
     const topbar = el.closest('.topbar') || document.getElementById('topbar');
@@ -45,24 +60,26 @@ export class TopbarActions {
     }
 
     el.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => st.set({ [b.dataset.toggle]: !st.get(b.dataset.toggle) })));
-    const menuBtn = el.querySelector('[data-presets]');
-    this.menu = el.querySelector('.menu');
-    menuBtn.addEventListener('click', e => { e.stopPropagation(); this.toggleMenu(); });
-    this.menu.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
-      ctx.bus.emit('action', { id: 'preset', name: b.dataset.preset });
-      this.toggleMenu(false);
-    }));
-    this.menu.addEventListener('keydown', e => {
-      const items = [...this.menu.querySelectorAll('[role=menuitem]')];
-      const i = items.indexOf(document.activeElement);
-      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
-      if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
-      if (e.key === 'Escape') { this.toggleMenu(false); menuBtn.focus(); }
-    });
-    this._docClick = e => { if (!this.menu.hidden && !this.menu.contains(e.target)) this.toggleMenu(false); };
+    this.menus = [...el.querySelectorAll('.menu-wrap')].map(w => ({ btn: w.querySelector('[aria-haspopup]'), menu: w.querySelector('.menu') }));
+    for (const m of this.menus) {
+      m.btn.addEventListener('click', e => { e.stopPropagation(); this.toggleMenu(m, m.menu.hidden); });
+      m.menu.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+        ctx.bus.emit('action', { id: 'preset', name: b.dataset.preset });
+        this.toggleMenu(m, false);
+      }));
+      m.menu.querySelectorAll('[data-share-item],[data-report],[data-csv],[data-export],[data-import],[data-shot]').forEach(b => b.addEventListener('click', () => this.toggleMenu(m, false)));
+      m.menu.addEventListener('keydown', e => {
+        const items = [...m.menu.querySelectorAll('[role=menuitem]')];
+        const i = items.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+        if (e.key === 'Escape') { this.toggleMenu(m, false); m.btn.focus(); }
+      });
+    }
+    this._docClick = e => { for (const m of this.menus) if (!m.menu.hidden && !m.menu.contains(e.target)) this.toggleMenu(m, false); };
     document.addEventListener('click', this._docClick);
     el.querySelector('[data-ai]').addEventListener('click', () => ctx.bus.emit('action', { id: 'ai-tutor' }));
-    el.querySelector('[data-share]').addEventListener('click', () => ctx.bus.emit('action', { id: 'share-config' }));
+    el.querySelectorAll('[data-share],[data-share-item]').forEach(b => b.addEventListener('click', () => ctx.bus.emit('action', { id: 'share-config' })));
     el.querySelector('[data-report]').addEventListener('click', () => ctx.bus.emit('action', { id: 'report-config' }));
     el.querySelector('[data-csv]').addEventListener('click', () => ctx.bus.emit('action', { id: 'csv-config' }));
     el.querySelector('[data-export]').addEventListener('click', () => ctx.bus.emit('action', { id: 'export-config' }));
@@ -80,11 +97,11 @@ export class TopbarActions {
     this._off = st.subscribe(TOGGLES.map(t => t[0]), s => this.sync(s));
     this.sync(st.all);
   }
-  toggleMenu(force) {
-    const open = force ?? this.menu.hidden;
-    this.menu.hidden = !open;
-    this.el.querySelector('[data-presets]').setAttribute('aria-expanded', String(open));
-    if (open) this.menu.querySelector('[role=menuitem]')?.focus();
+  toggleMenu(m, open) {
+    if (open) for (const other of this.menus) if (other !== m && !other.menu.hidden) this.toggleMenu(other, false);
+    m.menu.hidden = !open;
+    m.btn.setAttribute('aria-expanded', String(open));
+    if (open) m.menu.querySelector('[role=menuitem]')?.focus();
   }
   sync(s) {
     this.el.querySelectorAll('[data-toggle]').forEach(b => b.setAttribute('aria-pressed', String(!!s[b.dataset.toggle])));

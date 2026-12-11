@@ -31,8 +31,8 @@ export class BottomBar {
         </div>
         <input type="range" class="range bb-hide-sm" data-explode min="0.3" max="2" step="0.05" style="width:90px" aria-label="Exploded distance" data-tip="Exploded distance">
       </div>
-      <div class="bb-sep bb-hide-sm"></div>
-      <div class="bb-group">
+      <div class="bb-sep bb-hide-sm bb-dup"></div>
+      <div class="bb-group bb-dup">
         <button class="icon-btn" data-shot aria-label="Capture screenshot" data-tip="Capture screenshot">${icon('screenshot')}</button>
         <button class="icon-btn" data-full aria-label="Toggle full screen" data-tip="Full screen (F)">${icon('fullscreen')}</button>
       </div>

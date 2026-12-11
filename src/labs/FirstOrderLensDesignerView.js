@@ -59,7 +59,7 @@ export class FirstOrderLensDesignerView {
     this.host.innerHTML = `
       <div class="lens-design-view">
         <div class="lens-design-toolbar">
-          <div><strong>FIRST-ORDER LENS DESIGNER</strong><small>Ideal thin elements · paraxial rays · millimetres</small></div>
+          <div><strong>First-order lens designer</strong><small>Ideal thin elements · paraxial rays · millimetres</small></div>
           <div class="lens-design-actions">
             <label class="lens-design-select">Preset A <select data-preset aria-label="Load educational lens preset"><option value="relay">Positive-negative relay</option><option value="single">Single converging lens</option><option value="tele">Telephoto teaching arrangement</option><option value="diverging">Diverging element</option></select></label>
             <label class="lens-design-select">Compare B <select data-compare-preset aria-label="Choose a second design to compare"><option value="none">Off</option><option value="single">Single converging lens</option><option value="relay">Positive-negative relay</option><option value="tele">Telephoto teaching arrangement</option><option value="diverging">Diverging element</option></select></label>
@@ -78,13 +78,13 @@ export class FirstOrderLensDesignerView {
             <div class="lens-design-legend"><span><i class="ray-key ray-real"></i>Propagating ray</span><span><i class="ray-key ray-virtual"></i>Virtual extension</span><span><i class="ray-key ray-particle"></i>Animated photons</span></div>
           </section>
           <section class="lens-design-config" aria-label="Lens design settings">
-            <div class="lens-design-section-head"><strong>Object & sampling</strong><span>INPUT</span></div>
+            <div class="lens-design-section-head"><strong>Object and sampling</strong><span>Input</span></div>
             <div class="lens-design-inputs">
               <label>Object distance <span>mm</span><input type="number" min="1" max="1000000" step="1" data-object-distance /></label>
               <label>Object height <span>mm</span><input type="number" min="-10000" max="10000" step="0.5" data-object-height /></label>
               <label>Ray count <span>odd</span><select data-ray-count>${[3,5,7,9,11,13,15,17,19,21].map(v => `<option value="${v}">${v} rays</option>`).join('')}</select></label>
             </div>
-            <div class="lens-design-section-head"><strong>Optical elements</strong><span data-element-count>3 ELEMENTS</span></div>
+            <div class="lens-design-section-head"><strong>Optical elements</strong><span data-element-count>3 elements</span></div>
             <div class="lens-design-elements" data-elements></div>
             <p class="lens-design-help">Positive focal length = converging element. Negative = diverging. Position is measured from the first element, along light travel (+Z).</p>
           </section>
@@ -180,14 +180,14 @@ export class FirstOrderLensDesignerView {
     this.host.querySelector('[data-ray-count]').value = d.rayCount;
     this.elementsHost.innerHTML = d.elements.map((item, i) => `
       <article class="lens-design-element" data-element-index="${i}">
-        <header><b>${item.id}</b><span>${item.f > 0 ? 'CONVERGING' : 'DIVERGING'}</span><button type="button" class="icon-btn" data-remove="${i}" aria-label="Remove ${item.id}" ${d.elements.length <= 1 ? 'disabled' : ''}>×</button></header>
+        <header><b>${item.id}</b><span>${item.f > 0 ? 'Converging' : 'Diverging'}</span><button type="button" class="icon-btn" data-remove="${i}" aria-label="Remove ${item.id}" ${d.elements.length <= 1 ? 'disabled' : ''}>×</button></header>
         <div class="lens-design-inputs three">
           <label>Focal length <span>mm</span><input type="number" step="1" min="-100000" max="100000" data-field="f" data-index="${i}" value="${item.f}" /></label>
           <label>Position <span>mm</span><input type="number" step="1" min="0" max="100000" data-field="z" data-index="${i}" value="${item.z}" /></label>
           <label>Aperture radius <span>mm</span><input type="number" step="0.5" min="0.1" max="500" data-field="clearRadius" data-index="${i}" value="${item.clearRadius}" /></label>
         </div>
       </article>`).join('');
-    this.host.querySelector('[data-element-count]').textContent = `${d.elements.length} ELEMENT${d.elements.length === 1 ? '' : 'S'}`;
+    this.host.querySelector('[data-element-count]').textContent = `${d.elements.length} element${d.elements.length === 1 ? '' : 's'}`;
     this.host.querySelector('[data-add]').disabled = d.elements.length >= MAX_LENS_ELEMENTS;
     this.host.querySelector('[data-preset]').value = Object.keys(PRESETS).find(key => JSON.stringify(PRESETS[key].elements) === JSON.stringify(d.elements)) || '';
     this.host.querySelector('[data-preset]').value ||= 'relay';
@@ -327,12 +327,19 @@ export class FirstOrderLensDesignerView {
       }
     });
     // Thin lens symbols.
+    const labelRowEnds = [-Infinity, -Infinity, -Infinity];
     this.design.elements.forEach((element, index) => {
       const x = sx(element.z), color = element.f > 0 ? '#63d7ff' : '#e2a8ff';
       g.strokeStyle = color; g.lineWidth = 2.2; g.beginPath();
       g.moveTo(x, sy(-element.clearRadius)); g.lineTo(x, sy(element.clearRadius)); g.stroke();
       g.beginPath(); g.arc(x, sy(0), 4, 0, Math.PI * 2); g.fillStyle = color; g.fill();
-      g.fillStyle = '#cad6e2'; g.font = '10px ui-monospace, monospace'; g.fillText(`${element.id} · ${element.f > 0 ? '+' : ''}${element.f} mm`, x - 26, 14 + (index % 2) * 12);
+      // Place each label on the first row where it does not run into the previous label.
+      g.fillStyle = '#cad6e2'; g.font = '11px "IBM Plex Mono", ui-monospace, monospace';
+      const label = `${element.id} · ${element.f > 0 ? '+' : ''}${element.f} mm`, labelX = x - 26, labelW = g.measureText(label).width;
+      let row = labelRowEnds.findIndex(end => end + 8 <= labelX);
+      if (row < 0) row = index % labelRowEnds.length;
+      labelRowEnds[row] = labelX + labelW;
+      g.fillText(label, labelX, 14 + row * 13);
     });
     if (Number.isFinite(result.imageDistanceMm)) {
       const imageZ = result.imageZMm;

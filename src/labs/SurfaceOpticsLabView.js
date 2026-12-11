@@ -49,7 +49,7 @@ export class SurfaceOpticsLabView {
     this.host.innerHTML = `
       <div class="surface-optics-view">
         <div class="surface-optics-toolbar">
-          <div><strong>SEQUENTIAL SURFACE RAY TRACER</strong><small>Spherical/plane interfaces · vector Snell law · millimetres</small></div>
+          <div><strong>Sequential surface ray tracer</strong><small>Spherical/plane interfaces · vector Snell law · millimetres</small></div>
           <div class="surface-optics-actions">
             <button class="btn sm" type="button" data-reset>Reset preset</button>
             <button class="btn sm" type="button" data-export>Export surface JSON</button>
@@ -62,10 +62,10 @@ export class SurfaceOpticsLabView {
             <div class="surface-optics-legend"><span><i class="surface-key blue"></i>Blue / F line</span><span><i class="surface-key green"></i>Green / d line</span><span><i class="surface-key red"></i>Red / C line</span><span><i class="surface-key particle"></i>Photon animation</span></div>
           </section>
           <section class="surface-optics-controls" aria-label="Surface and object configuration">
-            <div class="surface-optics-heading"><b>GLASS & WAVELENGTH</b><span>INPUT</span></div>
+            <div class="surface-optics-heading"><b>Glass and wavelength</b><span>Input</span></div>
             <label>Material<select data-field="material"><option value="N-BK7">SCHOTT N-BK7 · crown</option><option value="N-SF5">SCHOTT N-SF5 · flint</option></select></label>
             <label>Trace wavelength<select data-field="wavelength"><option value="486.1">486.1 nm · F line</option><option value="587.6">587.6 nm · d line</option><option value="656.3">656.3 nm · C line</option></select></label>
-            <div class="surface-optics-heading"><b>SPHERICAL SURFACES</b><span>R IN mm</span></div>
+            <div class="surface-optics-heading"><b>Spherical surfaces</b><span>Radii in mm</span></div>
             <div class="surface-optics-input-pair">
               <label>Front radius R₁<input type="number" min="-10000" max="10000" step="1" data-field="R1" /></label>
               <label>Rear radius R₂<input type="number" min="-10000" max="10000" step="1" data-field="R2" /></label>
@@ -73,7 +73,7 @@ export class SurfaceOpticsLabView {
               <label>Clear semi-aperture<input type="number" min="1" max="100" step="0.5" data-field="aperture" /></label>
             </div>
             <p class="surface-optics-help">R &gt; 0: centre of curvature lies to the right of the surface vertex. R &lt; 0: centre lies to the left. A positive front and negative rear radius form a simple biconvex teaching element.</p>
-            <div class="surface-optics-heading"><b>OBJECT & IMAGE PLANE</b><span>mm</span></div>
+            <div class="surface-optics-heading"><b>Object and image plane</b><span>mm</span></div>
             <div class="surface-optics-input-pair">
               <label>Object distance<input type="number" min="2" max="100000" step="1" data-field="objectDistance" /></label>
               <label>Sensor distance after rear vertex<input type="number" min="0.5" max="1000" step="0.5" data-field="sensorDistance" /></label>
@@ -261,8 +261,10 @@ export class SurfaceOpticsLabView {
         g.arc(sx(a.x + (b.x - a.x) * f), sy(a.y + (b.y - a.y) * f), 2.6, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
       }
     });
-    g.fillStyle = '#9dafc0'; g.font = '9px ui-monospace, monospace';
-    g.fillText(`${p.material} · ${p.wavelength.toFixed(1)} nm`, 12, height - 8);
+    // Right-aligned so it never runs into the OBJECT label at the lower left.
+    g.fillStyle = '#9dafc0'; g.font = '10px "IBM Plex Mono", ui-monospace, monospace'; g.textAlign = 'right';
+    g.fillText(`${p.material} · ${p.wavelength.toFixed(1)} nm`, width - 12, height - 8);
+    g.textAlign = 'left';
   }
 
   update(dt) { if (!this._reducedMotion && this.result) { this.time += Math.min(dt, 0.05); this.draw(); } }

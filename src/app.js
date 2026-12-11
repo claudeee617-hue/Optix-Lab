@@ -215,7 +215,14 @@ export class OptixApp {
     this._tourToken++;
     this.el.title.textContent = sec.title;
     this.el.subtitle.textContent = sec.subtitle;
-    this.el.kicker.textContent = `OPTIX LAB · ${sec.group}`;
+    this.el.kicker.textContent = sec.group;
+    document.body.dataset.section = sec.id;
+    document.body.dataset.group = String(sec.group || '').toLowerCase();
+    // Labs and guided experiments leave only a small 3D view, where part labels collide with each other.
+    // Hide them while a lab is open and give the person's own choice back when they leave.
+    const hideLabels = !!(sec.lab || sec.experiments);
+    if (hideLabels && this._labelsStash === undefined) { this._labelsStash = this.state.get('showLabels'); this.state.set({ showLabels: false }); }
+    else if (!hideLabels && this._labelsStash !== undefined) { this.state.set({ showLabels: this._labelsStash }); this._labelsStash = undefined; }
     document.title = `${sec.title} — OPTIX LAB`;
 
     this.inspector.showSection(sec);

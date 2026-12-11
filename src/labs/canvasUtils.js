@@ -7,8 +7,8 @@ export const C = {
   cyan: '#37d7ff', blue: '#3b82ff', amber: '#ffae42', orange: '#ff7a1a', red: '#ff4d5e', green: '#3ddc97', violet: '#a78bfa',
   glass: 'rgba(90,190,255,0.16)', glassEdge: 'rgba(140,220,255,0.75)',
 };
-export const MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
-export const SANS = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+export const MONO = "'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+export const SANS = "'IBM Plex Sans', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 
 /** Creates a HiDPI canvas filling `container`; calls onResize(w,h) (CSS px) when size changes. */
 export class HiDPICanvas {
