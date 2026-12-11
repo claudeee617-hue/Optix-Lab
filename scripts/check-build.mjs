@@ -30,6 +30,19 @@ if (await exists(path.join(sourceVendor, 'build/three.module.min.js'))) {
   if (!html.includes('./vendor/three/build/three.module.min.js')) failures.push('Production import map does not point to the vendored Three.js runtime.');
   if (!html.includes('./vendor/three/examples/jsm/')) failures.push('Production import map does not point to the vendored Three.js addons.');
 }
+// The interface typefaces are vendored and referenced from src/styles/premium.css.
+for (const file of [
+  'vendor/fonts/ibm-plex-sans-latin-400-normal.woff2',
+  'vendor/fonts/ibm-plex-sans-latin-500-normal.woff2',
+  'vendor/fonts/ibm-plex-sans-latin-600-normal.woff2',
+  'vendor/fonts/ibm-plex-mono-latin-400-normal.woff2',
+  'vendor/fonts/ibm-plex-mono-latin-500-normal.woff2',
+  'vendor/fonts/ibm-plex-mono-latin-600-normal.woff2',
+  'vendor/fonts/LICENSE-IBM-Plex-Sans.txt',
+  'vendor/fonts/LICENSE-IBM-Plex-Mono.txt'
+]) {
+  if (!(await exists(path.join(dist, file)))) failures.push(`Missing vendored font file: ${file}`);
+}
 for (const [, ref] of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)) {
   if (/^(?:https?:|data:|mailto:|#|\/\/)/i.test(ref)) continue;
   const clean = ref.split(/[?#]/, 1)[0];

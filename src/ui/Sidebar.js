@@ -36,7 +36,7 @@ export class Sidebar {
       g.items.push(s);
     }
     this.el.innerHTML = `
-      <div class="brand">${logoMark()}<div class="brand-text"><div class="brand-name">OPTIX <b>LAB</b></div><div class="brand-tag">Explore Light · Understand Optics</div></div></div>
+      <div class="brand">${logoMark()}<div class="brand-text"><div class="brand-name">OPTIX <b>LAB</b></div><div class="brand-tag">Camera optics laboratory</div></div></div>
       <nav class="nav" role="navigation" aria-label="Sections">
         ${groups.map(g => `<div class="nav-group" role="group" aria-label="${esc(g.name)}">
           ${g.name ? `<div class="nav-group-label">${esc(g.name)}</div>` : ''}

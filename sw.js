@@ -1,7 +1,7 @@
 /* OPTIX LAB offline app-shell cache.
    Provider requests, prompts, authorization headers, and API bodies are never cached.
    Increment CACHE_NAME when changing the deployed shell/cache strategy. */
-const CACHE_NAME = 'optix-shell-v1.0.0';
+const CACHE_NAME = 'optix-shell-v1.1.0';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './public/icons/optix-mark.svg'];
 
 self.addEventListener('install', event => {

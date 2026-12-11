@@ -22,7 +22,7 @@ for (const file of ['sw.js', 'manifest.webmanifest', '.nojekyll']) {
   if (await exists(path.join(root, file))) await cp(path.join(root, file), path.join(out, file));
 }
 await cp(path.join(root, 'src'), path.join(out, 'src'), { recursive: true });
-for (const optional of ['public', 'docs/media', 'vendor/three']) {
+for (const optional of ['public', 'docs/media', 'vendor/three', 'vendor/fonts']) {
   const source = path.join(root, optional);
   if (await exists(source)) {
     const target = optional === 'docs/media' ? path.join(out, 'media') : path.join(out, optional);

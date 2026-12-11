@@ -2,6 +2,16 @@
 
 All notable project changes are recorded here. The first public GitHub Pages deployment is live; full device/accessibility QA remains in progress; the bundled asset/license inventory has been reviewed and documented; live-provider tests are excluded from this release scope.
 
+## Unreleased
+
+### Changed
+- Premium interface pass (`src/styles/premium.css`): graphite palette, one restrained accent with a thin "coating sheen" edge, flat controls without glow effects, and IBM Plex Sans / IBM Plex Mono vendored under `vendor/fonts/` (SIL OFL 1.1, notices in `docs/THIRD_PARTY_NOTICES.md`).
+- Top bar: actions are grouped; share, report, CSV, JSON export/import and screenshot are in one Share/Export menu; the subtitle is no longer cut off. On narrow screens the actions move to their own row.
+- Lens Designer and Surface Optics fill the whole stage, use text of 11 px or larger, and use sentence-case headings. Chart labels no longer overlap.
+- The 3D part labels are hidden while a lab or guided experiment is open (they overlapped each other); the previous choice returns when leaving.
+- Sidebar fits all sections without scrolling at 900 px height; bottom bar no longer overflows at 1440 px.
+- Service worker cache name bumped to `optix-shell-v1.1.0` so returning visitors receive the new styles.
+
 ## 0.1.0 — initial public deployment (11 December 2026)
 
 ### Added
