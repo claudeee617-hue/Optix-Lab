@@ -1,7 +1,7 @@
 /* OPTIX LAB offline app-shell cache.
    Provider requests, prompts, authorization headers, and API bodies are never cached.
    Increment CACHE_NAME when changing the deployed shell/cache strategy. */
-const CACHE_NAME = 'optix-shell-v1.1.0';
+const CACHE_NAME = 'optix-shell-v1.1.1';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './public/icons/optix-mark.svg'];
 
 self.addEventListener('install', event => {
@@ -43,9 +43,13 @@ self.addEventListener('fetch', event => {
       }
     }
 
+    // Code and styles go to the network first so a new deploy is never mixed with old cached files;
+    // fonts and images are cache-first because they rarely change.
+    const isCode = /\.(?:js|mjs|css|webmanifest)$/i.test(url.pathname);
     const cached = await cache.match(request);
-    if (cached) return cached;
-    const response = await fetch(request);
+    if (cached && !isCode) return cached;
+    let response;
+    try { response = await fetch(request); } catch { if (cached) return cached; throw new Error('offline'); }
     if (response.ok && response.type === 'basic' && !response.headers.has('Set-Cookie') && !(response.headers.get('Cache-Control') || '').toLowerCase().includes('no-store')) {
       await cache.put(request, response.clone());
     }
